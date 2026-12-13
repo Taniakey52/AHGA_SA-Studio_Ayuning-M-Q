@@ -1,0 +1,206 @@
+{
+  "Klasifikasi": [
+    {
+      "Skenario": "Default (N=6, Mr=0.20, a=0.90, l=0.005, 3-CV)",
+      "Jumlah Fitur": 8,
+      "Reduksi (%)": 60.0,
+      "Metrik Utama": 80.29,
+      "Metrik Sekunder": 86.25,
+      "FS Time (ms)": 4987.7,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    },
+    {
+      "Skenario": "Populasi N=4",
+      "Jumlah Fitur": 12,
+      "Reduksi (%)": 40.0,
+      "Metrik Utama": 80.99,
+      "Metrik Sekunder": 86.88,
+      "FS Time (ms)": 3276.7,
+      "Eval Calls": 56,
+      "Cache Hits": 23
+    },
+    {
+      "Skenario": "Populasi N=10",
+      "Jumlah Fitur": 8,
+      "Reduksi (%)": 60.0,
+      "Metrik Utama": 85.2,
+      "Metrik Sekunder": 89.38,
+      "FS Time (ms)": 8143.4,
+      "Eval Calls": 140,
+      "Cache Hits": 45
+    },
+    {
+      "Skenario": "Mutasi Mr=0.05 (Rendah)",
+      "Jumlah Fitur": 8,
+      "Reduksi (%)": 60.0,
+      "Metrik Utama": 80.29,
+      "Metrik Sekunder": 86.25,
+      "FS Time (ms)": 4470.7,
+      "Eval Calls": 84,
+      "Cache Hits": 35
+    },
+    {
+      "Skenario": "Mutasi Mr=0.40 (Tinggi)",
+      "Jumlah Fitur": 5,
+      "Reduksi (%)": 75.0,
+      "Metrik Utama": 87.2,
+      "Metrik Sekunder": 91.25,
+      "FS Time (ms)": 4803.9,
+      "Eval Calls": 84,
+      "Cache Hits": 30
+    },
+    {
+      "Skenario": "Pendinginan alpha=0.75 (Cepat)",
+      "Jumlah Fitur": 9,
+      "Reduksi (%)": 55.0,
+      "Metrik Utama": 83.87,
+      "Metrik Sekunder": 88.75,
+      "FS Time (ms)": 5039.6,
+      "Eval Calls": 84,
+      "Cache Hits": 30
+    },
+    {
+      "Skenario": "Pendinginan alpha=0.98 (Lambat)",
+      "Jumlah Fitur": 8,
+      "Reduksi (%)": 60.0,
+      "Metrik Utama": 80.29,
+      "Metrik Sekunder": 86.25,
+      "FS Time (ms)": 4756.7,
+      "Eval Calls": 84,
+      "Cache Hits": 30
+    },
+    {
+      "Skenario": "Parsimoni lambda=0.000 (Tanpa Penalti)",
+      "Jumlah Fitur": 7,
+      "Reduksi (%)": 65.0,
+      "Metrik Utama": 80.29,
+      "Metrik Sekunder": 86.25,
+      "FS Time (ms)": 4833.2,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    },
+    {
+      "Skenario": "Parsimoni lambda=0.030 (Agresif)",
+      "Jumlah Fitur": 7,
+      "Reduksi (%)": 65.0,
+      "Metrik Utama": 85.2,
+      "Metrik Sekunder": 89.38,
+      "FS Time (ms)": 4606.6,
+      "Eval Calls": 84,
+      "Cache Hits": 31
+    },
+    {
+      "Skenario": "Validasi Holdout 16% (cv=1)",
+      "Jumlah Fitur": 5,
+      "Reduksi (%)": 75.0,
+      "Metrik Utama": 79.29,
+      "Metrik Sekunder": 85.0,
+      "FS Time (ms)": 1617.8,
+      "Eval Calls": 84,
+      "Cache Hits": 31
+    }
+  ],
+  "Regresi": [
+    {
+      "Skenario": "Default (N=6, Mr=0.20, a=0.90, l=0.005, 3-CV)",
+      "Jumlah Fitur": 11,
+      "Reduksi (%)": 54.2,
+      "Metrik Utama": 2.2784,
+      "Metrik Sekunder": 0.9248,
+      "FS Time (ms)": 1522.4,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    },
+    {
+      "Skenario": "Populasi N=4",
+      "Jumlah Fitur": 11,
+      "Reduksi (%)": 54.2,
+      "Metrik Utama": 2.2784,
+      "Metrik Sekunder": 0.9248,
+      "FS Time (ms)": 1028.4,
+      "Eval Calls": 56,
+      "Cache Hits": 22
+    },
+    {
+      "Skenario": "Populasi N=10",
+      "Jumlah Fitur": 11,
+      "Reduksi (%)": 54.2,
+      "Metrik Utama": 2.2784,
+      "Metrik Sekunder": 0.9248,
+      "FS Time (ms)": 2358.0,
+      "Eval Calls": 140,
+      "Cache Hits": 46
+    },
+    {
+      "Skenario": "Mutasi Mr=0.05 (Rendah)",
+      "Jumlah Fitur": 10,
+      "Reduksi (%)": 58.3,
+      "Metrik Utama": 2.1944,
+      "Metrik Sekunder": 0.9302,
+      "FS Time (ms)": 1485.6,
+      "Eval Calls": 84,
+      "Cache Hits": 31
+    },
+    {
+      "Skenario": "Mutasi Mr=0.40 (Tinggi)",
+      "Jumlah Fitur": 10,
+      "Reduksi (%)": 58.3,
+      "Metrik Utama": 2.2722,
+      "Metrik Sekunder": 0.9252,
+      "FS Time (ms)": 1532.5,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    },
+    {
+      "Skenario": "Pendinginan alpha=0.75 (Cepat)",
+      "Jumlah Fitur": 9,
+      "Reduksi (%)": 62.5,
+      "Metrik Utama": 2.1721,
+      "Metrik Sekunder": 0.9316,
+      "FS Time (ms)": 1567.7,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    },
+    {
+      "Skenario": "Pendinginan alpha=0.98 (Lambat)",
+      "Jumlah Fitur": 11,
+      "Reduksi (%)": 54.2,
+      "Metrik Utama": 2.2501,
+      "Metrik Sekunder": 0.9266,
+      "FS Time (ms)": 1513.6,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    },
+    {
+      "Skenario": "Parsimoni lambda=0.000 (Tanpa Penalti)",
+      "Jumlah Fitur": 11,
+      "Reduksi (%)": 54.2,
+      "Metrik Utama": 2.2784,
+      "Metrik Sekunder": 0.9248,
+      "FS Time (ms)": 1520.7,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    },
+    {
+      "Skenario": "Parsimoni lambda=0.030 (Agresif)",
+      "Jumlah Fitur": 11,
+      "Reduksi (%)": 54.2,
+      "Metrik Utama": 2.2784,
+      "Metrik Sekunder": 0.9248,
+      "FS Time (ms)": 1535.2,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    },
+    {
+      "Skenario": "Validasi Holdout 16% (cv=1)",
+      "Jumlah Fitur": 15,
+      "Reduksi (%)": 37.5,
+      "Metrik Utama": 2.3452,
+      "Metrik Sekunder": 0.9203,
+      "FS Time (ms)": 692.9,
+      "Eval Calls": 84,
+      "Cache Hits": 29
+    }
+  ]
+}

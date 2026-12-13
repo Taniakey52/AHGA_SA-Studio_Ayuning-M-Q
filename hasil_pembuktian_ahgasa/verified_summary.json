@@ -1,0 +1,906 @@
+[
+  {
+    "dataset": "1. Kesehatan / IoMT (Klasifikasi Anomali)",
+    "target": "Status_Anomali",
+    "n": 600,
+    "p": 22,
+    "high_corr_pairs": 3,
+    "top_corrs": [
+      "Body_Temp",
+      "Pulse_Rate",
+      "Durasi_Sesi"
+    ],
+    "task": "Klasifikasi",
+    "rec_model": "XGBoost Classifier",
+    "rec_fitness": "F1-Macro",
+    "k_pre": 18,
+    "eval_calls": 138,
+    "cache_hits": 36,
+    "fs_results": [
+      {
+        "Metode": "1. Baseline (Semua Fitur)",
+        "Jumlah Fitur": 22,
+        "Reduksi (%)": 0.0,
+        "Accuracy (%)": 93.33,
+        "F1-Macro (%)": 86.29,
+        "Precision (%)": 93.13,
+        "Recall (%)": 82.0,
+        "MCC": 0.743,
+        "AUC-ROC (%)": 92.75,
+        "FS Time (ms)": 0.0,
+        "Train Time (ms)": 141.4
+      },
+      {
+        "Metode": "2. GA Murni",
+        "Jumlah Fitur": 14,
+        "Reduksi (%)": 36.4,
+        "Accuracy (%)": 92.5,
+        "F1-Macro (%)": 84.19,
+        "Precision (%)": 92.42,
+        "Recall (%)": 79.5,
+        "MCC": 0.7075,
+        "AUC-ROC (%)": 92.65,
+        "FS Time (ms)": 3354.7,
+        "Train Time (ms)": 84.1
+      },
+      {
+        "Metode": "3. SA Murni",
+        "Jumlah Fitur": 13,
+        "Reduksi (%)": 40.9,
+        "Accuracy (%)": 95.0,
+        "F1-Macro (%)": 89.72,
+        "Precision (%)": 97.17,
+        "Recall (%)": 85.0,
+        "MCC": 0.8126,
+        "AUC-ROC (%)": 94.35,
+        "FS Time (ms)": 2160.7,
+        "Train Time (ms)": 69.6
+      },
+      {
+        "Metode": "4. AHGA-SA (Proposed)",
+        "Jumlah Fitur": 10,
+        "Reduksi (%)": 54.5,
+        "Accuracy (%)": 92.5,
+        "F1-Macro (%)": 84.95,
+        "Precision (%)": 90.0,
+        "Recall (%)": 81.5,
+        "MCC": 0.7099,
+        "AUC-ROC (%)": 94.85,
+        "FS Time (ms)": 4792.1,
+        "Train Time (ms)": 65.7
+      }
+    ],
+    "tuned_result": {
+      "Metode": "XGBoost Classifier [AHGA-SA + Tuned]",
+      "Jumlah Fitur": 10,
+      "Reduksi (%)": 54.5,
+      "Accuracy (%)": 92.5,
+      "F1-Macro (%)": 84.95,
+      "Precision (%)": 90.0,
+      "Recall (%)": 81.5,
+      "MCC": 0.7099,
+      "AUC-ROC (%)": 94.85,
+      "FS Time (ms)": 0.0,
+      "Train Time (ms)": 54.2
+    },
+    "best_params": {
+      "learning_rate": 0.08,
+      "max_depth": 4,
+      "n_estimators": 120
+    },
+    "selected_features": [
+      "Pulse_Rate",
+      "SYS_BP",
+      "DIA_BP",
+      "Body_Temp",
+      "ST_Segment",
+      "SIntPkt",
+      "DstLoad",
+      "Durasi_Sesi",
+      "Redundant_HR",
+      "Redundant_BP"
+    ],
+    "benchmark_4_models": [
+      {
+        "Metode": "Random Forest Classifier",
+        "Jumlah Fitur": 10,
+        "Reduksi (%)": 54.5,
+        "Accuracy (%)": 94.17,
+        "F1-Macro (%)": 87.7,
+        "Precision (%)": 96.73,
+        "Recall (%)": 82.5,
+        "MCC": 0.7794,
+        "AUC-ROC (%)": 93.6,
+        "Train Time (ms)": 222.1,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "SVC (Kernel RBF)",
+        "Jumlah Fitur": 10,
+        "Reduksi (%)": 54.5,
+        "Accuracy (%)": 93.33,
+        "F1-Macro (%)": 86.29,
+        "Precision (%)": 93.13,
+        "Recall (%)": 82.0,
+        "MCC": 0.743,
+        "AUC-ROC (%)": 94.25,
+        "Train Time (ms)": 17.1,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "Logistic Regression",
+        "Jumlah Fitur": 10,
+        "Reduksi (%)": 54.5,
+        "Accuracy (%)": 93.33,
+        "F1-Macro (%)": 86.29,
+        "Precision (%)": 93.13,
+        "Recall (%)": 82.0,
+        "MCC": 0.743,
+        "AUC-ROC (%)": 90.8,
+        "Train Time (ms)": 4.7,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "XGBoost Classifier",
+        "Jumlah Fitur": 10,
+        "Reduksi (%)": 54.5,
+        "Accuracy (%)": 92.5,
+        "F1-Macro (%)": 84.95,
+        "Precision (%)": 90.0,
+        "Recall (%)": 81.5,
+        "MCC": 0.7099,
+        "AUC-ROC (%)": 94.85,
+        "Train Time (ms)": 55.6,
+        "Subset": "AHGA-SA"
+      }
+    ],
+    "top_5_attr": [
+      {
+        "Fitur": "Durasi_Sesi",
+        "Skor Kontribusi": 0.9381012916564941,
+        "Kontribusi (%)": 20.10442352294922
+      },
+      {
+        "Fitur": "Body_Temp",
+        "Skor Kontribusi": 0.5995720028877258,
+        "Kontribusi (%)": 12.849411010742188
+      },
+      {
+        "Fitur": "Pulse_Rate",
+        "Skor Kontribusi": 0.5737395882606506,
+        "Kontribusi (%)": 12.295797348022461
+      },
+      {
+        "Fitur": "ST_Segment",
+        "Skor Kontribusi": 0.5307924151420593,
+        "Kontribusi (%)": 11.375397682189941
+      },
+      {
+        "Fitur": "Redundant_HR",
+        "Skor Kontribusi": 0.4678455889225006,
+        "Kontribusi (%)": 10.026385307312012
+      }
+    ],
+    "attr_method": "SHAP"
+  },
+  {
+    "dataset": "2. Keuangan / Risiko Kredit (Klasifikasi)",
+    "target": "Status_Gagal_Bayar",
+    "n": 800,
+    "p": 20,
+    "high_corr_pairs": 4,
+    "top_corrs": [
+      "Indikator_A",
+      "Noise_Fin_2",
+      "Redundant_Rasio"
+    ],
+    "task": "Klasifikasi",
+    "rec_model": "XGBoost Classifier",
+    "rec_fitness": "Accuracy",
+    "k_pre": 16,
+    "eval_calls": 138,
+    "cache_hits": 34,
+    "fs_results": [
+      {
+        "Metode": "1. Baseline (Semua Fitur)",
+        "Jumlah Fitur": 20,
+        "Reduksi (%)": 0.0,
+        "Accuracy (%)": 83.12,
+        "F1-Macro (%)": 76.04,
+        "Precision (%)": 79.73,
+        "Recall (%)": 73.99,
+        "MCC": 0.5342,
+        "AUC-ROC (%)": 90.76,
+        "FS Time (ms)": 0.0,
+        "Train Time (ms)": 113.7
+      },
+      {
+        "Metode": "2. GA Murni",
+        "Jumlah Fitur": 11,
+        "Reduksi (%)": 45.0,
+        "Accuracy (%)": 86.25,
+        "F1-Macro (%)": 80.66,
+        "Precision (%)": 84.38,
+        "Recall (%)": 78.41,
+        "MCC": 0.625,
+        "AUC-ROC (%)": 93.32,
+        "FS Time (ms)": 2565.3,
+        "Train Time (ms)": 69.7
+      },
+      {
+        "Metode": "3. SA Murni",
+        "Jumlah Fitur": 11,
+        "Reduksi (%)": 45.0,
+        "Accuracy (%)": 88.12,
+        "F1-Macro (%)": 83.46,
+        "Precision (%)": 86.91,
+        "Recall (%)": 81.21,
+        "MCC": 0.6789,
+        "AUC-ROC (%)": 91.32,
+        "FS Time (ms)": 2203.0,
+        "Train Time (ms)": 68.0
+      },
+      {
+        "Metode": "4. AHGA-SA (Proposed)",
+        "Jumlah Fitur": 8,
+        "Reduksi (%)": 60.0,
+        "Accuracy (%)": 86.25,
+        "F1-Macro (%)": 80.29,
+        "Precision (%)": 85.13,
+        "Recall (%)": 77.64,
+        "MCC": 0.6232,
+        "AUC-ROC (%)": 91.55,
+        "FS Time (ms)": 4739.3,
+        "Train Time (ms)": 53.1
+      }
+    ],
+    "tuned_result": {
+      "Metode": "XGBoost Classifier [AHGA-SA + Tuned]",
+      "Jumlah Fitur": 8,
+      "Reduksi (%)": 60.0,
+      "Accuracy (%)": 84.38,
+      "F1-Macro (%)": 77.37,
+      "Precision (%)": 82.4,
+      "Recall (%)": 74.84,
+      "MCC": 0.5674,
+      "AUC-ROC (%)": 91.26,
+      "FS Time (ms)": 0.0,
+      "Train Time (ms)": 114.2
+    },
+    "best_params": {
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "n_estimators": 120
+    },
+    "selected_features": [
+      "Rasio_Hutang_Pendapatan",
+      "Skor_Riwayat_Kredit",
+      "Lama_Bekerja_Tahun",
+      "Pendapatan_Bulanan",
+      "Usia_Pemohon",
+      "Pinjaman_Aktif",
+      "Indikator_A",
+      "Noise_Fin_2"
+    ],
+    "benchmark_4_models": [
+      {
+        "Metode": "SVC (Kernel RBF)",
+        "Jumlah Fitur": 8,
+        "Reduksi (%)": 60.0,
+        "Accuracy (%)": 90.62,
+        "F1-Macro (%)": 86.94,
+        "Precision (%)": 90.73,
+        "Recall (%)": 84.44,
+        "MCC": 0.7491,
+        "AUC-ROC (%)": 94.47,
+        "Train Time (ms)": 37.6,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "XGBoost Classifier",
+        "Jumlah Fitur": 8,
+        "Reduksi (%)": 60.0,
+        "Accuracy (%)": 86.25,
+        "F1-Macro (%)": 80.29,
+        "Precision (%)": 85.13,
+        "Recall (%)": 77.64,
+        "MCC": 0.6232,
+        "AUC-ROC (%)": 91.55,
+        "Train Time (ms)": 64.3,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "Logistic Regression",
+        "Jumlah Fitur": 8,
+        "Reduksi (%)": 60.0,
+        "Accuracy (%)": 85.62,
+        "F1-Macro (%)": 79.59,
+        "Precision (%)": 83.73,
+        "Recall (%)": 77.22,
+        "MCC": 0.606,
+        "AUC-ROC (%)": 88.16,
+        "Train Time (ms)": 4.9,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "Random Forest Classifier",
+        "Jumlah Fitur": 8,
+        "Reduksi (%)": 60.0,
+        "Accuracy (%)": 84.38,
+        "F1-Macro (%)": 77.37,
+        "Precision (%)": 82.4,
+        "Recall (%)": 74.84,
+        "MCC": 0.5674,
+        "AUC-ROC (%)": 89.43,
+        "Train Time (ms)": 212.4,
+        "Subset": "AHGA-SA"
+      }
+    ],
+    "top_5_attr": [
+      {
+        "Fitur": "Indikator_A",
+        "Skor Kontribusi": 1.2416810989379883,
+        "Kontribusi (%)": 35.47467041015625
+      },
+      {
+        "Fitur": "Pendapatan_Bulanan",
+        "Skor Kontribusi": 0.6873112916946411,
+        "Kontribusi (%)": 19.636396408081055
+      },
+      {
+        "Fitur": "Usia_Pemohon",
+        "Skor Kontribusi": 0.4329644739627838,
+        "Kontribusi (%)": 12.369739532470703
+      },
+      {
+        "Fitur": "Pinjaman_Aktif",
+        "Skor Kontribusi": 0.42702585458755493,
+        "Kontribusi (%)": 12.200074195861816
+      },
+      {
+        "Fitur": "Skor_Riwayat_Kredit",
+        "Skor Kontribusi": 0.3674892783164978,
+        "Kontribusi (%)": 10.49912166595459
+      }
+    ],
+    "attr_method": "SHAP"
+  },
+  {
+    "dataset": "3. Industri Manufaktur Kimia (Regresi Non-Linear)",
+    "target": "Yield_Produk_Persen",
+    "n": 500,
+    "p": 24,
+    "high_corr_pairs": 0,
+    "top_corrs": [
+      "Sensor_Cadangan_2",
+      "Kelembaban_Ruang",
+      "Rasio_Refluks"
+    ],
+    "task": "Regresi",
+    "rec_model": "SVR (Kernel RBF)",
+    "rec_fitness": "Neg-RMSE",
+    "k_pre": 20,
+    "eval_calls": 138,
+    "cache_hits": 34,
+    "fs_results": [
+      {
+        "Metode": "1. Baseline (Semua Fitur)",
+        "Jumlah Fitur": 24,
+        "Reduksi (%)": 0.0,
+        "RMSE": 2.4155,
+        "MAE": 1.4547,
+        "R2-Score": 0.9154,
+        "AIC": 224.38,
+        "BIC": 286.91,
+        "FS Time (ms)": 0.0,
+        "Train Time (ms)": 16.9
+      },
+      {
+        "Metode": "2. GA Murni",
+        "Jumlah Fitur": 13,
+        "Reduksi (%)": 45.8,
+        "RMSE": 3.4853,
+        "MAE": 2.4551,
+        "R2-Score": 0.8239,
+        "AIC": 275.71,
+        "BIC": 309.58,
+        "FS Time (ms)": 651.2,
+        "Train Time (ms)": 11.3
+      },
+      {
+        "Metode": "3. SA Murni",
+        "Jumlah Fitur": 21,
+        "Reduksi (%)": 12.5,
+        "RMSE": 2.5893,
+        "MAE": 1.7025,
+        "R2-Score": 0.9028,
+        "AIC": 232.27,
+        "BIC": 286.98,
+        "FS Time (ms)": 610.1,
+        "Train Time (ms)": 12.2
+      },
+      {
+        "Metode": "4. AHGA-SA (Proposed)",
+        "Jumlah Fitur": 11,
+        "Reduksi (%)": 54.2,
+        "RMSE": 2.2784,
+        "MAE": 1.4783,
+        "R2-Score": 0.9248,
+        "AIC": 186.69,
+        "BIC": 215.35,
+        "FS Time (ms)": 1462.4,
+        "Train Time (ms)": 13.1
+      }
+    ],
+    "tuned_result": {
+      "Metode": "SVR (Kernel RBF) [AHGA-SA + Tuned]",
+      "Jumlah Fitur": 11,
+      "Reduksi (%)": 54.2,
+      "RMSE": 0.8762,
+      "MAE": 0.7049,
+      "R2-Score": 0.9889,
+      "AIC": -4.44,
+      "BIC": 24.21,
+      "FS Time (ms)": 0.0,
+      "Train Time (ms)": 12.1
+    },
+    "best_params": {
+      "C": 25.0,
+      "epsilon": 0.1,
+      "gamma": 0.01,
+      "kernel": "rbf"
+    },
+    "selected_features": [
+      "Tekanan_Bar",
+      "pH_Larutan",
+      "Kelembaban_Ruang",
+      "Rasio_Refluks",
+      "Sensor_Cadangan_1",
+      "Sensor_Cadangan_2",
+      "Sensor_Cadangan_3",
+      "Noise_Proses_1",
+      "Korelasi_Suhu",
+      "Korelasi_Tekanan",
+      "Korelasi_Alir"
+    ],
+    "benchmark_4_models": [
+      {
+        "Metode": "Ridge Regression",
+        "Jumlah Fitur": 11,
+        "Reduksi (%)": 54.2,
+        "RMSE": 0.9366,
+        "MAE": 0.7503,
+        "R2-Score": 0.9873,
+        "AIC": 8.91,
+        "BIC": 37.57,
+        "Train Time (ms)": 0.9,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "SVR (Kernel RBF)",
+        "Jumlah Fitur": 11,
+        "Reduksi (%)": 54.2,
+        "RMSE": 2.2784,
+        "MAE": 1.4783,
+        "R2-Score": 0.9248,
+        "AIC": 186.69,
+        "BIC": 215.35,
+        "Train Time (ms)": 13.3,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "XGBoost Regressor",
+        "Jumlah Fitur": 11,
+        "Reduksi (%)": 54.2,
+        "RMSE": 2.9737,
+        "MAE": 2.2187,
+        "R2-Score": 0.8718,
+        "AIC": 239.96,
+        "BIC": 268.62,
+        "Train Time (ms)": 110.1,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "Random Forest Regressor",
+        "Jumlah Fitur": 11,
+        "Reduksi (%)": 54.2,
+        "RMSE": 3.835,
+        "MAE": 2.9343,
+        "R2-Score": 0.7868,
+        "AIC": 290.84,
+        "BIC": 319.49,
+        "Train Time (ms)": 374.1,
+        "Subset": "AHGA-SA"
+      }
+    ],
+    "top_5_attr": [
+      {
+        "Fitur": "Rasio_Refluks",
+        "Skor Kontribusi": 4.307343482367496,
+        "Kontribusi (%)": 22.41267882986865
+      },
+      {
+        "Fitur": "Kelembaban_Ruang",
+        "Skor Kontribusi": 3.963036390716469,
+        "Kontribusi (%)": 20.621123478963803
+      },
+      {
+        "Fitur": "Sensor_Cadangan_3",
+        "Skor Kontribusi": 2.5547866850180925,
+        "Kontribusi (%)": 13.293486735973756
+      },
+      {
+        "Fitur": "Sensor_Cadangan_2",
+        "Skor Kontribusi": 2.5451286627998058,
+        "Kontribusi (%)": 13.243232524533152
+      },
+      {
+        "Fitur": "Tekanan_Bar",
+        "Skor Kontribusi": 2.006644418290607,
+        "Kontribusi (%)": 10.441302639783034
+      }
+    ],
+    "attr_method": "SHAP"
+  },
+  {
+    "dataset": "4. Energi & Lingkungan Bangunan (Regresi Non-Linear)",
+    "target": "Konsumsi_Energi_kWh",
+    "n": 650,
+    "p": 18,
+    "high_corr_pairs": 0,
+    "top_corrs": [
+      "Radiasi_Matahari_Wm2",
+      "Noise_Cuaca_2",
+      "Okupansi_Orang"
+    ],
+    "task": "Regresi",
+    "rec_model": "XGBoost Regressor",
+    "rec_fitness": "Neg-RMSE",
+    "k_pre": 15,
+    "eval_calls": 138,
+    "cache_hits": 34,
+    "fs_results": [
+      {
+        "Metode": "1. Baseline (Semua Fitur)",
+        "Jumlah Fitur": 18,
+        "Reduksi (%)": 0.0,
+        "RMSE": 13.1676,
+        "MAE": 10.1852,
+        "R2-Score": 0.9375,
+        "AIC": 706.22,
+        "BIC": 757.83,
+        "FS Time (ms)": 0.0,
+        "Train Time (ms)": 149.8
+      },
+      {
+        "Metode": "2. GA Murni",
+        "Jumlah Fitur": 11,
+        "Reduksi (%)": 38.9,
+        "RMSE": 21.3762,
+        "MAE": 17.0598,
+        "R2-Score": 0.8352,
+        "AIC": 818.19,
+        "BIC": 849.74,
+        "FS Time (ms)": 2801.0,
+        "Train Time (ms)": 84.2
+      },
+      {
+        "Metode": "3. SA Murni",
+        "Jumlah Fitur": 12,
+        "Reduksi (%)": 33.3,
+        "RMSE": 13.0378,
+        "MAE": 10.043,
+        "R2-Score": 0.9387,
+        "AIC": 691.64,
+        "BIC": 726.05,
+        "FS Time (ms)": 2838.1,
+        "Train Time (ms)": 95.5
+      },
+      {
+        "Metode": "4. AHGA-SA (Proposed)",
+        "Jumlah Fitur": 7,
+        "Reduksi (%)": 61.1,
+        "RMSE": 12.431,
+        "MAE": 9.849,
+        "R2-Score": 0.9443,
+        "AIC": 669.25,
+        "BIC": 689.32,
+        "FS Time (ms)": 5351.8,
+        "Train Time (ms)": 61.4
+      }
+    ],
+    "tuned_result": {
+      "Metode": "XGBoost Regressor [AHGA-SA + Tuned]",
+      "Jumlah Fitur": 7,
+      "Reduksi (%)": 61.1,
+      "RMSE": 11.157,
+      "MAE": 9.1243,
+      "R2-Score": 0.9551,
+      "AIC": 641.14,
+      "BIC": 661.21,
+      "FS Time (ms)": 0.0,
+      "Train Time (ms)": 49.3
+    },
+    "best_params": {
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "n_estimators": 150
+    },
+    "selected_features": [
+      "Suhu_Luar_C",
+      "Radiasi_Matahari_Wm2",
+      "Okupansi_Orang",
+      "Isolasi_Dinding",
+      "Jam_Operasional",
+      "Noise_Cuaca_1",
+      "Noise_Cuaca_2"
+    ],
+    "benchmark_4_models": [
+      {
+        "Metode": "Ridge Regression",
+        "Jumlah Fitur": 7,
+        "Reduksi (%)": 61.1,
+        "RMSE": 5.8718,
+        "MAE": 4.6342,
+        "R2-Score": 0.9876,
+        "AIC": 474.24,
+        "BIC": 494.32,
+        "Train Time (ms)": 0.7,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "XGBoost Regressor",
+        "Jumlah Fitur": 7,
+        "Reduksi (%)": 61.1,
+        "RMSE": 12.431,
+        "MAE": 9.849,
+        "R2-Score": 0.9443,
+        "AIC": 669.25,
+        "BIC": 689.32,
+        "Train Time (ms)": 61.9,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "Random Forest Regressor",
+        "Jumlah Fitur": 7,
+        "Reduksi (%)": 61.1,
+        "RMSE": 16.8099,
+        "MAE": 13.5131,
+        "R2-Score": 0.8981,
+        "AIC": 747.71,
+        "BIC": 767.78,
+        "Train Time (ms)": 344.5,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "SVR (Kernel RBF)",
+        "Jumlah Fitur": 7,
+        "Reduksi (%)": 61.1,
+        "RMSE": 22.0774,
+        "MAE": 13.2138,
+        "R2-Score": 0.8243,
+        "AIC": 818.58,
+        "BIC": 838.66,
+        "Train Time (ms)": 10.9,
+        "Subset": "AHGA-SA"
+      }
+    ],
+    "top_5_attr": [
+      {
+        "Fitur": "Radiasi_Matahari_Wm2",
+        "Skor Kontribusi": 27.739093780517578,
+        "Kontribusi (%)": 35.1533317565918
+      },
+      {
+        "Fitur": "Noise_Cuaca_2",
+        "Skor Kontribusi": 18.120697021484375,
+        "Kontribusi (%)": 22.96408462524414
+      },
+      {
+        "Fitur": "Isolasi_Dinding",
+        "Skor Kontribusi": 13.641450881958008,
+        "Kontribusi (%)": 17.2876033782959
+      },
+      {
+        "Fitur": "Okupansi_Orang",
+        "Skor Kontribusi": 11.233642578125,
+        "Kontribusi (%)": 14.236225128173828
+      },
+      {
+        "Fitur": "Noise_Cuaca_1",
+        "Skor Kontribusi": 7.331862449645996,
+        "Kontribusi (%)": 9.291558265686035
+      }
+    ],
+    "attr_method": "SHAP"
+  },
+  {
+    "dataset": "5. Diagnostik Kanker Payudara Wisconsin (Real Benchmark)",
+    "target": "diagnosis",
+    "n": 569,
+    "p": 30,
+    "high_corr_pairs": 44,
+    "top_corrs": [
+      "worst concave points",
+      "worst perimeter",
+      "mean concave points"
+    ],
+    "task": "Klasifikasi",
+    "rec_model": "XGBoost Classifier",
+    "rec_fitness": "Accuracy",
+    "k_pre": 24,
+    "eval_calls": 138,
+    "cache_hits": 35,
+    "fs_results": [
+      {
+        "Metode": "1. Baseline (Semua Fitur)",
+        "Jumlah Fitur": 30,
+        "Reduksi (%)": 0.0,
+        "Accuracy (%)": 97.37,
+        "F1-Macro (%)": 97.16,
+        "Precision (%)": 97.41,
+        "Recall (%)": 96.92,
+        "MCC": 0.9433,
+        "AUC-ROC (%)": 99.74,
+        "FS Time (ms)": 0.0,
+        "Train Time (ms)": 94.7
+      },
+      {
+        "Metode": "2. GA Murni",
+        "Jumlah Fitur": 12,
+        "Reduksi (%)": 60.0,
+        "Accuracy (%)": 94.74,
+        "F1-Macro (%)": 94.29,
+        "Precision (%)": 94.8,
+        "Recall (%)": 93.85,
+        "MCC": 0.8864,
+        "AUC-ROC (%)": 98.88,
+        "FS Time (ms)": 2325.8,
+        "Train Time (ms)": 50.7
+      },
+      {
+        "Metode": "3. SA Murni",
+        "Jumlah Fitur": 18,
+        "Reduksi (%)": 40.0,
+        "Accuracy (%)": 97.37,
+        "F1-Macro (%)": 97.16,
+        "Precision (%)": 97.41,
+        "Recall (%)": 96.92,
+        "MCC": 0.9433,
+        "AUC-ROC (%)": 99.83,
+        "FS Time (ms)": 2281.9,
+        "Train Time (ms)": 64.9
+      },
+      {
+        "Metode": "4. AHGA-SA (Proposed)",
+        "Jumlah Fitur": 15,
+        "Reduksi (%)": 50.0,
+        "Accuracy (%)": 94.74,
+        "F1-Macro (%)": 94.29,
+        "Precision (%)": 94.8,
+        "Recall (%)": 93.85,
+        "MCC": 0.8864,
+        "AUC-ROC (%)": 99.47,
+        "FS Time (ms)": 4734.2,
+        "Train Time (ms)": 57.9
+      }
+    ],
+    "tuned_result": {
+      "Metode": "XGBoost Classifier [AHGA-SA + Tuned]",
+      "Jumlah Fitur": 15,
+      "Reduksi (%)": 50.0,
+      "Accuracy (%)": 94.74,
+      "F1-Macro (%)": 94.29,
+      "Precision (%)": 94.8,
+      "Recall (%)": 93.85,
+      "MCC": 0.8864,
+      "AUC-ROC (%)": 99.47,
+      "FS Time (ms)": 0.0,
+      "Train Time (ms)": 73.1
+    },
+    "best_params": {
+      "learning_rate": 0.08,
+      "max_depth": 4,
+      "n_estimators": 120
+    },
+    "selected_features": [
+      "mean texture",
+      "mean area",
+      "mean smoothness",
+      "mean compactness",
+      "mean concavity",
+      "mean symmetry",
+      "perimeter error",
+      "area error",
+      "concavity error",
+      "concave points error",
+      "worst radius",
+      "worst texture",
+      "worst smoothness",
+      "worst compactness",
+      "worst fractal dimension"
+    ],
+    "benchmark_4_models": [
+      {
+        "Metode": "SVC (Kernel RBF)",
+        "Jumlah Fitur": 15,
+        "Reduksi (%)": 50.0,
+        "Accuracy (%)": 97.37,
+        "F1-Macro (%)": 97.19,
+        "Precision (%)": 96.97,
+        "Recall (%)": 97.42,
+        "MCC": 0.9439,
+        "AUC-ROC (%)": 99.54,
+        "Train Time (ms)": 12.3,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "Logistic Regression",
+        "Jumlah Fitur": 15,
+        "Reduksi (%)": 50.0,
+        "Accuracy (%)": 96.49,
+        "F1-Macro (%)": 96.19,
+        "Precision (%)": 96.72,
+        "Recall (%)": 95.73,
+        "MCC": 0.9245,
+        "AUC-ROC (%)": 99.7,
+        "Train Time (ms)": 5.0,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "XGBoost Classifier",
+        "Jumlah Fitur": 15,
+        "Reduksi (%)": 50.0,
+        "Accuracy (%)": 94.74,
+        "F1-Macro (%)": 94.29,
+        "Precision (%)": 94.8,
+        "Recall (%)": 93.85,
+        "MCC": 0.8864,
+        "AUC-ROC (%)": 99.47,
+        "Train Time (ms)": 82.9,
+        "Subset": "AHGA-SA"
+      },
+      {
+        "Metode": "Random Forest Classifier",
+        "Jumlah Fitur": 15,
+        "Reduksi (%)": 50.0,
+        "Accuracy (%)": 94.74,
+        "F1-Macro (%)": 94.29,
+        "Precision (%)": 94.8,
+        "Recall (%)": 93.85,
+        "MCC": 0.8864,
+        "AUC-ROC (%)": 99.57,
+        "Train Time (ms)": 227.5,
+        "Subset": "AHGA-SA"
+      }
+    ],
+    "top_5_attr": [
+      {
+        "Fitur": "worst radius",
+        "Skor Kontribusi": 2.928415298461914,
+        "Kontribusi (%)": 40.87455749511719
+      },
+      {
+        "Fitur": "mean concavity",
+        "Skor Kontribusi": 0.8956665992736816,
+        "Kontribusi (%)": 12.501632690429688
+      },
+      {
+        "Fitur": "worst texture",
+        "Skor Kontribusi": 0.8358927965164185,
+        "Kontribusi (%)": 11.667315483093262
+      },
+      {
+        "Fitur": "area error",
+        "Skor Kontribusi": 0.6770457625389099,
+        "Kontribusi (%)": 9.450143814086914
+      },
+      {
+        "Fitur": "worst smoothness",
+        "Skor Kontribusi": 0.5998334884643555,
+        "Kontribusi (%)": 8.372421264648438
+      }
+    ],
+    "attr_method": "SHAP"
+  }
+]

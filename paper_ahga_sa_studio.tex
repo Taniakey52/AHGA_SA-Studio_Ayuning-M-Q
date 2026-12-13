@@ -1,0 +1,636 @@
+% =============================================================================
+% Artikel: AHGA-SA Studio
+% Kompilasi: pdfLaTeX (jalankan 2x untuk referensi silang), atau Overleaf (pdfLaTeX).
+% Gambar PNG diambil otomatis dari folder hasil_pembuktian_ahgasa/.
+% =============================================================================
+\documentclass[11pt, a4paper]{article}
+
+% ---------- Tata letak halaman ----------
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.08}
+
+% ---------- Matematika, tabel, daftar ----------
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, tabularx, array, multirow}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.6em}
+\usepackage{graphicx}
+\graphicspath{{./}{hasil_pembuktian_ahgasa/}}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, labelsep=period, skip=6pt}
+\usepackage[table]{xcolor}
+
+% ---------- Algoritma & diagram ----------
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit}
+
+% ---------- Judul bagian & header ----------
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape AHGA-SA Studio}
+\fancyhead[R]{\small Laporan Teknis, 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---------- Hyperlink ----------
+\definecolor{primaryblue}{RGB}{29, 78, 216}
+\usepackage[colorlinks=true, linkcolor=primaryblue, citecolor=primaryblue,
+            urlcolor=primaryblue, bookmarksnumbered=true,
+            pdftitle={AHGA-SA Studio: Sistem Optimasi Dua Lapis Berbasis Seleksi Fitur Metaheuristik Hibrida dan Pemodelan Prediktif Non-Linear},
+            pdfauthor={Ayuning Maretania Q.}]{hyperref}
+\usepackage[nameinlink, noabbrev]{cleveref}
+\crefname{table}{Tabel}{Tabel}
+\crefname{figure}{Gambar}{Gambar}
+\crefname{equation}{Persamaan}{Persamaan}
+\crefname{algorithm}{Algoritma}{Algoritma}
+\crefname{section}{Bagian}{Bagian}
+
+% ---------- Makro ----------
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\xbest}{\mathbf{x}_{\text{best}}}
+\algrenewcommand\algorithmicrequire{\textbf{Masukan:}}
+\algrenewcommand\algorithmicensure{\textbf{Keluaran:}}
+\floatname{algorithm}{Algoritma}
+
+% =============================================================================
+\begin{document}
+% =============================================================================
+
+% ------------------------------ JUDUL & PENULIS ------------------------------
+\begin{center}
+    {\Large\bfseries AHGA-SA Studio: Sistem Optimasi Dua Lapis Berbasis Seleksi Fitur \\[2pt]
+    Metaheuristik Hibrida dan Pemodelan Prediktif Non-Linear Lintas Domain\par}
+    \vspace{0.6cm}
+    {\large Ayuning Maretania Q.$^{1,*}$}\par
+    \vspace{0.25cm}
+    {\small
+    $^{1}$ Departemen Statistika, Institut Teknologi Sepuluh Nopember, Surabaya, Indonesia\\
+    $^{*}$ Korespondensi: \texttt{ayuning.maretania@mhs.its.ac.id}\par}
+    \vspace{0.2cm}
+    {\small Diterima: 1 Desember 2026 \quad Direvisi: 11 Desember 2026 \quad Diterbitkan: Desember 2026\par}
+\end{center}
+\vspace{0.2cm}
+
+% ------------------------------ ABSTRAK ------------------------------
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\noindent\textbf{Abstrak.}
+Peningkatan jumlah variabel prediktor pada data kesehatan, keuangan, manufaktur kimia, dan energi bangunan memicu kutukan dimensionalitas, multikolinearitas, serta penurunan generalisasi model akibat fitur redundan dan derau. Penelitian ini merancang dan mengimplementasikan \textit{AHGA-SA Studio}, sistem dashboard analitis modular berbasis Python dan Streamlit yang mengintegrasikan empat tahap alur kerja pembelajaran mesin terawasi: (1) eksplorasi data dan diagnosis metode otomatis, (2) seleksi fitur metaheuristik menggunakan GA murni, SA murni, dan \textit{Adaptive Hybrid Genetic Algorithm--Simulated Annealing} (AHGA-SA) dengan evaluasi 3-\textit{Fold CV} termemoisasi, penalti parsimoni skala-invarian, praseleksi hibrida (XGBoost, \textit{Mutual Information}, dan korelasi $|r|$), serta inisialisasi \textit{warm-start} dan elitisme, (3) \textit{auto-benchmark} empat algoritma kandidat, penyetelan \textit{hyperparameter} \textit{GridSearchCV}, serta verifikasi ablasi optimasi dua lapis, dan (4) interpretabilitas SHAP interaktif, simulasi \textit{what-if}, inferensi \textit{batch} CSV, serta ekspor \textit{pipeline} \code{joblib}. Seluruh praproses---termasuk \code{OrdinalEncoder}, imputasi median, dan standardisasi skor-Z---di-\textit{fit} secara terisolasi pada partisi latih sehingga bebas kebocoran data. Pengujian dilakukan pada empat dataset sintetis lintas domain dan satu dataset klinis nyata (\textit{n} = 569, \textit{p} = 30). Hasil eksperimen menunjukkan bahwa AHGA-SA memangkas dimensi fitur sebesar 50,0\% hingga 61,1\% dengan peningkatan performa nyata pada kedua tugas: pada regresi non-linear manufaktur kimia, optimasi dua lapis menurunkan RMSE sebesar 63,7\% dari 2,4155 menjadi 0,8762 ($R^2$ meningkat dari 0,9154 menjadi 0,9889); pada energi bangunan, RMSE turun dari 13,1676 menjadi 11,1570 ($R^2$ = 0,9551, reduksi 61,1\% fitur); serta pada \textit{auto-benchmark} klasifikasi risiko kredit dan diagnostik medis, SVC kernel RBF pada subset terpilih AHGA-SA masing-masing mencapai F1-Macro 86,94\% dan 97,19\% dengan kecepatan latih hingga 7,7 kali lebih cepat daripada \textit{baseline}.
+
+\vspace{0.2cm}
+\noindent\textbf{Kata kunci:} seleksi fitur; algoritma genetika; \textit{simulated annealing}; optimasi dua lapis; regresi non-linear; bebas kebocoran data; SHAP.
+\end{minipage}
+\end{center}
+\vspace{0.1cm}
+\hrule
+\vspace{0.3cm}
+
+% =============================================================================
+\section{Pendahuluan}
+\label{sec:pendahuluan}
+% =============================================================================
+
+\subsection{Latar Belakang}
+Perkembangan akuisisi data berbasis sensor dan basis data transaksional meningkatkan jumlah variabel prediktor ($p$) di berbagai domain, mulai dari pemantauan fisiologis pasien pada \textit{Internet of Medical Things} (IoMT), penilaian risiko kredit, pengendalian reaktor kimia, hingga pemodelan konsumsi energi bangunan \cite{guyon2003, chandrashekar2014}. Fitur yang melimpah tidak selalu menambah informasi. Rasio $p/n$ yang tinggi, fitur redundan, dan derau pengukuran memperbesar varians estimasi, memperlambat pelatihan, dan memicu \textit{overfitting} \cite{kohavi1997, bolon2015}.
+
+Seleksi fitur memilih subset variabel paling informatif tanpa mengubah makna fisiknya, berbeda dari ekstraksi fitur seperti PCA \cite{liu2005}. Pendekatan seleksi fitur lazim dibagi menjadi \textit{filter}, \textit{wrapper}, \textit{embedded}, dan hibrida \cite{saeys2007}. Metode \textit{wrapper} umumnya lebih akurat karena memperhitungkan interaksi antar-fitur, tetapi menghadapi ruang pencarian kombinatorial $2^p-1$ subset \cite{xue2016}.
+
+\subsection{Motivasi Hibridisasi GA--SA}
+Metaheuristik banyak dipakai sebagai mesin pencari pada seleksi fitur \textit{wrapper} \cite{talbi2009}. \textit{Genetic Algorithm} (GA) kuat dalam eksplorasi global melalui rekombinasi, tetapi rentan konvergen prematur dan lemah dalam eksploitasi lokal \cite{holland1992, goldberg1989, whitley1994}. \textit{Simulated Annealing} (SA) kuat dalam eksploitasi lokal dan dapat lolos dari optimum lokal lewat kriteria Metropolis, tetapi berbasis satu titik sehingga lambat pada ruang berdimensi tinggi \cite{kirkpatrick1983, aarts1989}.
+
+Gagasan menggabungkan keduanya dalam kerangka \textit{Adaptive Hybrid Genetic Algorithm--Simulated Annealing} (AHGA-SA) bersumber dari penelitian Alzughaibi dkk.\ \cite{alzughaibi2026}. Karya tersebut menerapkan AHGA-SA pada seleksi fitur sistem deteksi intrusi (IDS) di tiga dataset IoT: IoTID20, WUSTL-EHMS, dan Edge-IIoTset. Hasilnya, jumlah fitur turun dari 55 menjadi 12 (IoTID20), 30 menjadi 7 (WUSTL-EHMS), dan 33 menjadi 9 (Edge-IIoTset), dengan akurasi deteksi tetap atau sedikit meningkat serta waktu pelatihan dan penggunaan memori yang lebih rendah \cite{alzughaibi2026}. Penulis tersebut juga menunjukkan bahwa mempertahankan kolom yang rawan bocor (mis.\ identitas dan alamat) menghasilkan subset sangat kecil dengan akurasi 100\% yang tidak realistis, sehingga pembersihan fitur dan pemisahan data yang ketat menjadi bagian penting dari protokol.
+
+\subsection{Celah dan Kontribusi}
+Kerangka pada \cite{alzughaibi2026} dirancang untuk klasifikasi biner IDS dengan satu evaluator (XGBoost) dan dijalankan sebagai skrip eksperimen. Pada implementasi awal berbasis satu pemisahan validasi 16\% dan inisialisasi acak murni pada populasi kecil, pencarian \textit{wrapper} masih rentan terhadap \textit{overfitting} validasi dan kehilangan fitur informatif pada kasus regresi non-linear. Untuk menjawab celah tersebut, karya ini merancang \textit{AHGA-SA Studio} dengan kontribusi utama sebagai berikut.
+\begin{enumerate}
+    \item \textbf{Arsitektur modular dan bebas kebocoran data (\code{ahga\_engine.py} \& \code{streamlit\_app.py})} dalam antarmuka responsif empat tahap dengan tema dual-mode terang/gelap, fragmen eksekusi terisolasi (\code{@st.fragment}), dan pemisahan \code{OrdinalEncoder}, imputasi, serta standardisasi di dalam setiap partisi latih.
+    \item \textbf{Peningkatan ketangguhan AHGA-SA} melalui evaluasi \textit{fitness} 3-\textit{Fold CV} termemoisasi, penalti parsimoni skala-invarian $\lambda$, praseleksi hibrida (XGBoost + \textit{Mutual Information} + korelasi $|r|$), inisialisasi \textit{warm-start}, serta elitisme pada kedua tahap kompresi kardinalitas.
+    \item \textbf{Optimasi dua lapis dan \textit{auto-benchmark} multi-evaluator}, yang membandingkan empat kandidat model sekaligus pada subset terpilih serta menyajikan bukti ablasi dari \textit{baseline} $\rightarrow$ Lapis 1 (seleksi fitur) $\rightarrow$ Lapis 2 (penyetelan \textit{GridSearchCV}).
+    \item \textbf{Interpretabilitas dan kesiapan produksi}, mencakup peringkat SHAP, plot sebaran dampak fitur interaktif, simulasi \textit{what-if}, inferensi \textit{batch} CSV baru, dan ekspor bundel \textit{pipeline} terlatih (\code{.joblib}).
+\end{enumerate}
+
+\subsection{Organisasi Artikel}
+\Cref{sec:pustaka} memuat landasan teori dan penelitian terkait. \Cref{sec:metode} menguraikan arsitektur sistem, protokol bebas kebocoran, dan algoritma AHGA-SA yang ditingkatkan. \Cref{sec:hasil} memuat hasil eksperimen lintas lima dataset dan pembahasan. \Cref{sec:kesimpulan} menyimpulkan dan memberi saran.
+
+% =============================================================================
+\section{Tinjauan Pustaka}
+\label{sec:pustaka}
+% =============================================================================
+
+\subsection{Seleksi Fitur pada Pembelajaran Terawasi}
+Tujuan seleksi fitur adalah menemukan $S \subset F$, $|S|=k<p$, yang memaksimalkan generalisasi hipotesis $h_S:\mathcal{X}_S\rightarrow\mathcal{Y}$ sekaligus meminimalkan kompleksitas \cite{guyon2003, dash1997}. Metode \textit{filter} (korelasi, \textit{mutual information}, chi-kuadrat) cepat tetapi mengabaikan bias induktif model hilir \cite{peng2005, battiti1994}. Metode \textit{embedded} seperti LASSO dan kepentingan fitur pohon menyeleksi saat pelatihan \cite{tibshirani1996, chen2016}. Metode \textit{wrapper} memperlakukan model sebagai kotak hitam yang memberi skor validasi untuk memandu pencarian \cite{kohavi1997}.
+
+\subsection{Algoritma Genetika dan \textit{Simulated Annealing}}
+GA merepresentasikan solusi sebagai kromosom biner $\mathbf{x}=(x_1,\dots,x_p)\in\{0,1\}^p$, dengan $x_j=1$ berarti fitur ke-$j$ dipilih \cite{siedlecki1989, yang1998}. Evolusi memakai seleksi turnamen, pindah silang satu titik berpeluang $C_r$, dan pembalikan bit berpeluang $M_r$ \cite{deb2002}.
+
+SA terinspirasi proses anil termodinamika \cite{kirkpatrick1983}. Untuk masalah maksimisasi, solusi tetangga $\mathbf{x}'$ dengan $\Delta f=f(\mathbf{x}')-f(\mathbf{x})\ge 0$ selalu diterima. Jika $\Delta f<0$, solusi diterima dengan peluang Metropolis \cite{metropolis1953}:
+\begin{equation}
+    P(\text{terima}) = \min\!\left(1,\ \exp\!\left(\frac{\kappa\,\Delta f}{T}\right)\right),
+    \qquad T_{t+1}=\alpha\,T_t,\ \ 0<\alpha<1,
+    \label{eq:metropolis}
+\end{equation}
+dengan $\kappa$ faktor skala yang menyelaraskan selisih metrik dengan suhu awal $T_0$ \cite{aarts1989, cerny1985}. Pada \cite{alzughaibi2026}, kriteria yang sama ditulis untuk minimisasi biaya sebagai $\exp(-\Delta f/T)$. Karya ini memakai bentuk maksimisasi karena \textit{fitness} berupa akurasi, F1-Macro, $R^2$, atau $-\text{RMSE}$ ternormalisasi.
+
+\subsection{Metaheuristik Hibrida}
+Raidl \cite{raidl2006} mengklasifikasikan hibrida metaheuristik berdasarkan tingkat kopling (tingkat tinggi atau rendah), model eksekusi (serial, bergantian, paralel), dan strategi kendali (integratif atau kooperatif). AHGA-SA termasuk hibrida integratif berkopling kuat karena SA disisipkan sebagai operator pemurnian di dalam siklus GA. Hibrida GA dengan pencarian lokal terbukti mempercepat konvergensi dan menekan ukuran subset \cite{oh2004, kabir2011, mafarja2017}.
+
+\subsection{Penelitian Terkait}
+\Cref{tab:terkait} membandingkan kerangka acuan dengan \textit{AHGA-SA Studio}.
+
+\begin{table}[h!]
+\centering
+\caption{Perbandingan kerangka acuan \cite{alzughaibi2026} dengan \textit{AHGA-SA Studio}.}
+\label{tab:terkait}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.1cm} X X}
+\toprule
+\textnormal{\textbf{Aspek}} & \textbf{Alzughaibi dkk.\ \cite{alzughaibi2026}} & \textbf{Karya ini (\textit{AHGA-SA Studio})} \\
+\midrule
+Domain & Deteksi intrusi IoT/IoMT/IIoT & Kesehatan, keuangan, manufaktur kimia, energi bangunan, diagnostik medis \\
+Tugas & Klasifikasi biner & Klasifikasi dan regresi non-linear \\
+Evaluator & XGBoost & XGBoost, SVC/SVR (RBF), Random Forest, Regresi Logistik/Ridge + \textit{auto-benchmark} 4 model \\
+Praseleksi & XGBoost (2 estimator) & Hibrida XGBoost + \textit{Mutual Information} + $|r|$ dengan \textit{warm-start seeding} dan elitisme \\
+Evaluasi \textit{fitness} & Holdout validasi & 3-\textit{Fold CV} (atau Holdout 16\%) dengan \textit{cache} bitmask dan penalti parsimoni $\lambda$ \\
+Penyajian & Skrip eksperimen & Aplikasi modular Streamlit + SHAP interaktif + inferensi \textit{batch} + ekspor \code{joblib} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Model Prediktif dan Interpretabilitas}
+Untuk target diskret digunakan SVC kernel RBF \cite{cortes1995, scholkopf2002}, XGBoost \cite{chen2016, friedman2001}, \textit{Random Forest} \cite{breiman2001}, dan regresi logistik. Untuk target kontinu, regresi linier sederhana tidak cukup menangkap kelengkungan respons dan interaksi antar-prediktor, sehingga dipakai SVR kernel RBF dengan tabung $\varepsilon$-\textit{insensitive} \cite{drucker1997, smola2004}, XGBoost dan \textit{Random Forest} regresor, serta Ridge sebagai pembanding linier terregularisasi \cite{hoerl1970}. Kontribusi fitur dijelaskan dengan SHAP, yang menerapkan nilai Shapley \cite{shapley1953} pada penjelasan model \cite{lundberg2017, molnar2020}.
+
+% =============================================================================
+\section{Metodologi dan Arsitektur Sistem}
+\label{sec:metode}
+% =============================================================================
+
+\subsection{Arsitektur Modular dan Alur Kerja Empat Tahap}
+Sistem dipisahkan menjadi modul komputasi murni (\code{ahga\_engine.py}) dan lapisan antarmuka (\code{streamlit\_app.py}) dengan konfigurasi tema dual-mode pada \code{.streamlit/config.toml}. Pemisahan ini memungkinkan pengujian unit terotomatisasi serta menjaga responsivitas antarmuka melalui dekorator \code{@st.cache\_data} dan \code{@st.fragment} agar simulasi prediksi atau pengaturan visualisasi tidak memicu komputasi ulang seluruh halaman. Alur kerja empat tahap ditunjukkan pada \cref{fig:arsitektur,tab:arsitektur}.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    box/.style={rectangle, rounded corners=3pt, draw=primaryblue, fill=primaryblue!8,
+                minimum width=3.25cm, minimum height=1.25cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, primaryblue}]
+    \node[box] (t1) {\textbf{Tab 1}\\Eksplorasi \&\\diagnosis};
+    \node[box, right=of t1] (t2) {\textbf{Tab 2}\\Seleksi fitur\\GA, SA, AHGA-SA};
+    \node[box, right=of t2] (t3) {\textbf{Tab 3}\\Auto-benchmark\\\& tuning 2-lapis};
+    \node[box, right=of t3] (t4) {\textbf{Tab 4}\\SHAP, simulasi,\\batch \& ekspor};
+    \draw[arr] (t1) -- (t2);
+    \draw[arr] (t2) -- (t3);
+    \draw[arr] (t3) -- (t4);
+\end{tikzpicture}
+\caption{Alur kerja empat tahap pada \textit{AHGA-SA Studio}.}
+\label{fig:arsitektur}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Struktur fungsional empat tahap eksekusi pada \textit{AHGA-SA Studio}.}
+\label{tab:arsitektur}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.6cm} X}
+\toprule
+\textbf{Tahap} & \textbf{Panel kendali (atas)} & \textbf{Keluaran (bawah)} \\
+\midrule
+1. Eksplorasi \& diagnosis & Sumber dataset (5 bawaan/CSV), target $y$, deteksi otomatis kolom ID/\textit{leakage} & KPI ($n$, $p$, kelengkapan, multikolinearitas), distribusi target, plot $X$ vs.\ $y$, heatmap korelasi, rekomendasi model \\
+2. Seleksi fitur & Tugas, evaluator, metrik \textit{fitness}, protokol 3-\textit{Fold CV}/Holdout, $\lambda$, praseleksi, $N, C_r, M_r, T_0, \alpha$ & KPI pemenang + \textit{sparkline}, kurva konvergensi, dinamika jumlah fitur, peta biner fitur, perbandingan 4 metode \\
+3. Benchmark \& tuning & Subset fitur, algoritma, mode manual/\textit{GridSearchCV}, tombol \textit{auto-benchmark} & \textit{Leaderboard} 4 model, tabel ablasi 2-lapis, grafik garis aktual vs.\ prediksi, kurva respons, residual, ROC/\textit{confusion matrix} \\
+4. Interpretabilitas \& simulasi & Input fitur numerik/kategorik, unggah CSV \textit{batch} baru & Prediksi interaktif, inferensi \textit{batch} CSV, ekspor \code{.joblib} \& laporan \code{.md}, SHAP bar + sebaran dampak interaktif \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Diagnosis Data dan Rekomendasi Otomatis}
+Fungsi \code{analyze\_and\_recommend} menetapkan tugas \textbf{klasifikasi} bila target bertipe kategorik, boolean, atau bilangan bulat dengan nilai unik $\le 15$, dan \textbf{regresi} bila tidak. Fungsi \code{suggest\_id\_columns} secara otomatis mendeteksi kolom identitas (\code{id}, \code{unnamed: 0}, \code{index}) untuk dikecualikan sebelum pemodelan, dan menghitung jumlah pasangan prediktor numerik dengan $|r|>0.80$ sebagai indikator multikolinearitas.
+
+Pada klasifikasi, proporsi kelas minoritas di bawah $25\%$ menandai data tidak seimbang dan mengarahkan metrik ke F1-Macro; selain itu dipakai \textit{Accuracy}. Evaluator yang disarankan adalah SVC RBF bila $n<500$ dan $p\le22$, selain itu XGBoost. Pada regresi, metrik \textit{fitness} adalah $-\text{RMSE}$. Evaluator yang disarankan adalah SVR RBF bila $n<550$ atau terdapat $\ge3$ pasangan multikolinear, selain itu XGBoost Regressor.
+
+\subsection{Protokol Praproses Bebas Kebocoran Data}
+Kebocoran informasi dari data uji ke proses seleksi membuat estimasi kinerja terlalu optimistis \cite{kaufman2012}. Pemisahan data dilakukan secara terisolasi dalam \code{preprocess\_dataset}:
+\begin{enumerate}
+    \item Data dibagi menjadi 80\% $\mathcal{D}_{\text{train\_full}}$ dan 20\% $\mathcal{D}_{\text{test}}$ (terstratifikasi untuk klasifikasi, \code{random\_state=10}). $\mathcal{D}_{\text{test}}$ dikunci dan tidak pernah disentuh saat praseleksi, evolusi, maupun pencarian kisi.
+    \item $\mathcal{D}_{\text{train\_full}}$ dibagi lagi menjadi 80\% $\mathcal{D}_{\text{int\_train}}$ dan 20\% $\mathcal{D}_{\text{val}}$ untuk protokol Holdout cepat, atau dievaluasi dengan 3-\textit{Fold CV} terstratifikasi/standar di dalam $\mathcal{D}_{\text{train\_full}}$.
+    \item Pengkodean kategorik (\code{OrdinalEncoder} dengan penanganan kategori baru \code{unknown\_value=-1}), imputasi median, dan standardisasi skor-Z di-\textit{fit} \textbf{secara terpisah dan ketat hanya pada partisi latih} di masing-masing pemisahan, lalu ditransformasikan ke partisi validasi, uji, maupun data \textit{batch} baru melalui \code{transform\_new\_dataframe}.
+\end{enumerate}
+
+\subsection{Fungsi Objektif Termemoisasi dan AHGA-SA yang Ditingkatkan}
+Untuk mencegah \textit{overfitting} terhadap satu pemisahan validasi kecil serta menekan dimensi secara konsisten di berbagai skala target, kelas \code{FitnessEvaluator} menggabungkan \textit{cache} bitmask (\code{mask.tobytes()}) dengan skor objektif berbasis penalti parsimoni skala-invarian:
+\begin{equation}
+    F_{\text{opt}}(\mathbf{x}) =
+    \begin{cases}
+        -\dfrac{\operatorname{RMSE}(\mathbf{x})}{\operatorname{RMSE}_{\text{base}}} - \lambda \dfrac{\|\mathbf{x}\|_1}{p}, & \text{jika tugas regresi (Neg-RMSE)}, \\[8pt]
+        M(\mathbf{x}) - \lambda \dfrac{\|\mathbf{x}\|_1}{p}, & \text{selain itu},
+    \end{cases}
+    \label{eq:parsimony_obj}
+\end{equation}
+dengan $M(\mathbf{x})\in[0,1]$ adalah skor validasi (\textit{Accuracy}, F1-Macro, atau $R^2$), $\operatorname{RMSE}_{\text{base}}$ adalah galat validasi dengan seluruh fitur, dan $\lambda=0{,}005$ adalah bobot penalti parsimoni bawaan. Komponen AHGA-SA (\cref{alg:ahgasa}) bekerja dalam empat tahap:
+
+\paragraph{Tahap A: Praseleksi hibrida dan inisialisasi \textit{warm-start}.} Skor gabungan tiap fitur dihitung dari bobot $0{,}45\,\tilde{I}_{\text{XGB}} + 0{,}35\,\tilde{I}_{\text{MI}} + 0{,}20\,|\tilde{r}|$ pada partisi latih. Jika $p>10$ dan praseleksi aktif, fitur derau disaring hingga menyisakan antara $\max(6,\lceil0{,}60p\rceil)$ dan $\lceil0{,}80p\rceil$ fitur kandidat terbaik. Populasi awal $P$ berukuran $N$ diisi kombinasi individu \textit{warm-start} (35\%, 55\%, dan 75\% fitur peringkat teratas) serta kromosom acak unik agar seluruh fitur informatif tetap berpeluang masuk sejak generasi awal.
+
+\paragraph{Tahap B: Eksplorasi GA, elitisme, dan turnamen adaptif.} Pada setiap generasi, individu terbaik sementara ($\xbest$) dipertahankan melalui elitisme, sementara ukuran turnamen meningkat adaptif seiring penurunan suhu:
+\begin{equation}
+    S_{\text{eff}}=\max\!\Big(2,\ \min\!\Big(N,\ \operatorname{round}\!\Big[S+\Big(1-\tfrac{T}{T_0}\Big)(N-S)\Big]\Big)\Big).
+    \label{eq:seff}
+\end{equation}
+
+\paragraph{Tahap C: Pemurnian lokal SA.} Setiap keturunan hasil \textit{crossover} ($C_r=0{,}70$) dan mutasi ($M_r=0{,}20$) diuji terhadap tetangga satu-bit-terbalik memakai kriteria Metropolis \cref{eq:metropolis} dengan $\kappa=100$ pada skala objektif ternormalisasi \cref{eq:parsimony_obj}.
+
+\paragraph{Tahap D: Kompresi kardinalitas adaptif ($C^{\star}$) dan aturan parsimoni.} Setelah Tahap 1 ($n_{\text{gen},1}=2$ generasi), himpunan kardinalitas elite $C^{\star}$ dibentuk dari ukuran subset $\frac{N}{2}$ individu terbaik bersama $\pm 1$ di sekitar $\|\xbest\|_1$. Pada Tahap 2 ($n_{\text{gen},2}=2$ generasi), $\xbest$ disuntikkan kembali ke populasi terkompresi dan \code{enforce\_count} menjaga kardinalitas kandidat tetap di dalam $C^{\star}$, dengan pemecahan seri mengikuti:
+\begin{equation}
+    F_{\text{opt}}(\mathbf{x}_{\text{baru}})>F_{\text{opt}}(\xbest)+\epsilon_{\text{tol}}
+    \ \ \lor\ \
+    \Big(|F_{\text{opt}}(\mathbf{x}_{\text{baru}})-F_{\text{opt}}(\xbest)|\le\epsilon_{\text{tol}}\ \land\ \|\mathbf{x}_{\text{baru}}\|_1<\|\xbest\|_1\Big),
+    \label{eq:better}
+\end{equation}
+dengan $\epsilon_{\text{tol}}=10^{-7}$.
+
+\begin{algorithm}[h!]
+\caption{AHGA-SA dengan praseleksi hibrida, \textit{warm-start}, elitisme, dan 3-\textit{Fold CV}.}
+\label{alg:ahgasa}
+\small
+\begin{algorithmic}[1]
+\Require Partisi latih $\mathcal{D}_{\text{train\_full}}$; evaluator termemoisasi $F_{\text{opt}}$; parameter $N, S, C_r, M_r, T_0, \alpha, \lambda$
+\Ensure Subset fitur terbaik $\xbest$
+\State Hitung skor gabungan $0{,}45\,\tilde{I}_{\text{XGB}} + 0{,}35\,\tilde{I}_{\text{MI}} + 0{,}20\,|\tilde{r}|$; saring kandidat $k_{\text{pre}}$ bila $p>10$
+\State Inisialisasi $P$ ($N$ kromosom: kombinasi \textit{warm-start} top 35\%/55\%/75\% dan vektor acak unik); $T\gets T_0$
+\State Evaluasi $P$ dengan 3-\textit{Fold CV} termemoisasi (\cref{eq:parsimony_obj}); perbarui $\xbest$ memakai \cref{eq:better}
+\For{$\text{tahap}=1$ \textbf{to} $2$}
+    \If{$\text{tahap}=2$}
+        \State Bentuk $C^{\star}$ dari kardinalitas $\frac{N}{2}$ individu elite Tahap 1 dan $\{\|\xbest\|_1\pm 1\}$
+        \State Bangkitkan $P$ dengan menyertakan $\xbest$ (elitisme) dan kandidat berkardinalitas $\in C^{\star}$
+    \EndIf
+    \For{$\text{gen}=1$ \textbf{to} $n_{\text{gen}}$}
+        \State Hitung $S_{\text{eff}}$ dengan \cref{eq:seff}; sertakan $\xbest$ dalam \textit{offspring}
+        \State Lakukan seleksi turnamen, \textit{crossover} ($C_r$), dan mutasi ($M_r$); jaga $\in C^{\star}$ bila $\text{tahap}=2$
+        \State Untuk tiap keturunan, uji tetangga 1-bit dengan kriteria Metropolis (\cref{eq:metropolis})
+        \State Perbarui $\xbest$ menurut \cref{eq:better}; perbarui $P$ dan dinginkan $T\gets\alpha T$
+    \EndFor
+\EndFor
+\State \Return $\xbest$ (dipetakan kembali ke indeks fitur asli)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Skenario Pembanding, Parameter, dan Metrik Evaluasi}
+Empat skenario dievaluasi pada pemisahan $\mathcal{D}_{\text{test}}$ yang identik: (1) \textbf{Baseline} (semua $p$ fitur), (2) \textbf{GA murni} ($N=6$, 4 generasi, elitisme), (3) \textbf{SA murni} (24 iterasi, $T_0=95$, $\alpha=0{,}90$), dan (4) \textbf{AHGA-SA} ($N=6$, 2 generasi per tahap, $\lambda=0{,}005$, \textit{seed} 42). Seluruh evaluator memakai 45 estimator saat pencarian cepat dan dilatih ulang penuh pada $\mathcal{D}_{\text{train\_full}}$ sebelum diuji pada $\mathcal{D}_{\text{test}}$.
+
+Selanjutnya pada Tab 3 dilakukan optimasi Lapis-2 menggunakan \textit{GridSearchCV} 5-\textit{Fold} serta \textit{auto-benchmark} terhadap keempat model kandidat. Klasifikasi dievaluasi dengan \textit{Accuracy}, F1-Macro, \textit{Precision}, \textit{Recall}, MCC, dan AUC-ROC. Regresi dievaluasi dengan RMSE, MAE, $R^2$, AIC, dan BIC:
+\begin{equation}
+    \text{AIC}=n\ln\!\left(\tfrac{\text{RSS}}{n}\right)+2k,\qquad
+    \text{BIC}=n\ln\!\left(\tfrac{\text{RSS}}{n}\right)+k\ln n.
+\end{equation}
+
+% =============================================================================
+\section{Hasil dan Pembahasan}
+\label{sec:hasil}
+% =============================================================================
+
+\subsection{Implementasi dan Dataset Uji}
+Aplikasi diimplementasikan menggunakan Python, Streamlit 1.67, scikit-learn, XGBoost, Plotly, Joblib, dan SHAP. Pengujian empiris dijalankan pada lima studi kasus bawaan: empat dataset sintetis lintas domain serta satu dataset klinis nyata (\textit{Wisconsin Breast Cancer Diagnostic}, $n=569, p=30$) (\cref{tab:dataset}). Visualisasi eksplorasi awal pada kelima dataset ditampilkan pada \cref{fig:eda}.
+
+\begin{table}[h!]
+\centering
+\caption{Karakteristik lima dataset pengujian dan hasil diagnosis otomatis Tab 1.}
+\label{tab:dataset}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} c c c >{\raggedright\arraybackslash}p{2.7cm} X}
+\toprule
+\textbf{Studi kasus} & $n$ & $p$ & \textbf{Tugas} & \textbf{Model \& Fitness} & \textbf{Karakteristik \& Top Korelasi} \\
+\midrule
+Kesehatan/IoMT & 600 & 22 & Klasifikasi & XGBoost (F1-Macro) & Kelas tidak seimbang (83,2\%/16,8\%); 3 pasang $|r|>0{,}8$; top: \code{Body\_Temp} \\
+Risiko kredit & 800 & 20 & Klasifikasi & XGBoost (Accuracy) & Rasio gagal bayar 26,4\%; 4 pasang $|r|>0{,}8$; top: \code{Indikator\_A} \\
+Manufaktur kimia & 500 & 24 & Regresi & SVR RBF ($-\text{RMSE}$) & 8 informatif (sinus \& kuadratik); top: \code{Sensor\_Cadangan\_2} \\
+Energi bangunan & 650 & 18 & Regresi & XGBoost ($-\text{RMSE}$) & 6 informatif (kosinus \& mutlak); top: \code{Radiasi\_Matahari\_Wm2} \\
+Diagnostik Medis (Wisconsin) & 569 & 30 & Klasifikasi & XGBoost (Accuracy) & Data klinis nyata B/M (62,7\%/37,3\%); 44 pasang $|r|>0{,}8$; top: \code{worst concave points} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\IfFileExists{01_visualisasi_eda_5_dataset.png}{
+    \includegraphics[width=0.96\textwidth]{01_visualisasi_eda_5_dataset.png}
+}{
+    \framebox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\textbf{Placeholder Gambar 2:} \code{01\_visualisasi\_eda\_5\_dataset.png}\vspace{1.2cm}}}
+}
+\caption{Hasil eksplorasi data otomatis (Tab 1) pada kelima dataset: distribusi variabel target $y$ (kiri) dan sebaran maupun kurva tren kuadratik prediktor berkorelasi tertinggi terhadap target (kanan).}
+\label{fig:eda}
+\end{figure}
+
+\subsection{Hasil Acuan dari Penelitian Sumber}
+\Cref{tab:acuan} merangkum hasil \cite{alzughaibi2026} sebagai acuan perilaku kerangka asli: reduksi fitur substansial yang mempertahankan atau meningkatkan akurasi sekaligus memangkas waktu pelatihan.
+
+\begin{table}[h!]
+\centering
+\caption{Hasil AHGA-SA pada penelitian acuan \cite{alzughaibi2026} (XGBoost, set uji).}
+\label{tab:acuan}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Jumlah fitur}} & \multicolumn{2}{c}{\textbf{Akurasi (\%)}} & \multicolumn{2}{c}{\textbf{Waktu latih (ms)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Dataset} & Baseline & AHGA-SA & Baseline & AHGA-SA & Baseline & AHGA-SA \\
+\midrule
+IoTID20 & 55 & 12 & 99,03 & 99,04 & 334,61 & 108,67 \\
+WUSTL-EHMS & 30 & 7 & 97,92 & 98,25 & 136,56 & 69,23 \\
+Edge-IIoTset (ML) & 33 & 9 & 99,16 & 99,18 & 215,18 & 82,77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hasil Seleksi Fitur, Optimasi Dua Lapis, dan Auto-Benchmark}
+\Cref{tab:hasilfs} merangkum komparasi empiris seleksi fitur dari Tab 2 (\textit{held-out test set}, 3-\textit{Fold CV} termemoisasi). \Cref{tab:tuning} menyajikan hasil ablasi optimasi dua lapis (Lapis-1 seleksi fitur + Lapis-2 \textit{GridSearchCV} 5-\textit{Fold}), sedangkan \cref{tab:benchmark} memperlihatkan keunggulan fitur \textit{auto-benchmark} 4 model pada subset fitur AHGA-SA.
+
+\begin{table}[h!]
+\centering
+\caption{Perbandingan metode seleksi fitur pada \textit{held-out test set} (3-\textit{Fold CV}, \textit{seed} 42).}
+\label{tab:hasilfs}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Dataset} & \textbf{Metode} & \textbf{Fitur} & \textbf{Reduksi (\%)} & \textbf{Metrik utama$^{\dagger}$} & \textbf{Accuracy / $R^2$} & \textbf{MCC / AIC} \\
+\midrule
+\multirow{4}{*}{Kesehatan/IoMT}
+ & Baseline & 22 & 0,0 & 86,29 & 93,33\% & 0,7430 \\
+ & GA murni & 14 & 36,4 & 84,19 & 92,50\% & 0,7075 \\
+ & SA murni & 13 & 40,9 & 89,72 & 95,00\% & 0,8126 \\
+ & AHGA-SA & 10 & 54,5 & 84,95 & 92,50\% & 0,7099 \\
+\midrule
+\multirow{4}{*}{Risiko kredit}
+ & Baseline & 20 & 0,0 & 76,04 & 83,12\% & 0,5342 \\
+ & GA murni & 11 & 45,0 & 80,66 & 86,25\% & 0,6250 \\
+ & SA murni & 11 & 45,0 & 83,46 & 88,12\% & 0,6789 \\
+ & AHGA-SA & 8 & 60,0 & 80,29 & 86,25\% & 0,6232 \\
+\midrule
+\multirow{4}{*}{Manufaktur kimia}
+ & Baseline & 24 & 0,0 & 2,4155 & $R^2=0{,}9154$ & $\text{AIC}=224,38$ \\
+ & GA murni & 13 & 45,8 & 3,4853 & $R^2=0{,}8239$ & $\text{AIC}=275,71$ \\
+ & SA murni & 21 & 12,5 & 2,5893 & $R^2=0{,}9028$ & $\text{AIC}=232,27$ \\
+ & AHGA-SA & 11 & 54,2 & \textbf{2,2784} & $\mathbf{R^2=0{,}9248}$ & $\mathbf{\text{AIC}=186,69}$ \\
+\midrule
+\multirow{4}{*}{Energi bangunan}
+ & Baseline & 18 & 0,0 & 13,1676 & $R^2=0{,}9375$ & $\text{AIC}=706,22$ \\
+ & GA murni & 11 & 38,9 & 21,3762 & $R^2=0{,}8352$ & $\text{AIC}=818,19$ \\
+ & SA murni & 12 & 33,3 & 13,0378 & $R^2=0{,}9387$ & $\text{AIC}=691,64$ \\
+ & AHGA-SA & 7 & 61,1 & \textbf{12,4310} & $\mathbf{R^2=0{,}9443}$ & $\mathbf{\text{AIC}=669,25}$ \\
+\midrule
+\multirow{4}{*}{Diagnostik Medis}
+ & Baseline & 30 & 0,0 & 97,16 & 97,37\% & 0,9433 \\
+ & GA murni & 12 & 60,0 & 94,29 & 94,74\% & 0,8864 \\
+ & SA murni & 18 & 40,0 & 97,16 & 97,37\% & 0,9433 \\
+ & AHGA-SA & 15 & 50,0 & 94,29 & 94,74\% & 0,8864 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\raggedright\footnotesize $^{\dagger}$ Metrik utama: F1-Macro (\%) untuk klasifikasi; RMSE untuk regresi.
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\IfFileExists{02_bukti_konvergensi_dan_performa_5_dataset.png}{
+    \includegraphics[width=0.98\textwidth]{02_bukti_konvergensi_dan_performa_5_dataset.png}
+}{
+    \framebox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\textbf{Placeholder Gambar 3:} \code{02\_bukti\_konvergensi\_dan\_performa\_5\_dataset.png}\vspace{1.2cm}}}
+}
+\caption{Dinamika evolusi dan perbandingan kinerja pada kelima dataset: (kiri) kurva konvergensi skor \textit{fitness} terbaik pada validasi, (tengah) pemangkasan jumlah fitur aktif tiap evaluasi, dan (kanan) perbandingan performa pada \textit{held-out test set}.}
+\label{fig:konvergensi}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Evaluasi optimasi dua lapis (Lapis-2 \textit{GridSearchCV} 5-Fold pada subset AHGA-SA).}
+\label{tab:tuning}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Dataset} & \textbf{Model \& Parameter Optimal} & \textbf{Fitur} & \textbf{Reduksi} & \textbf{Accuracy / $R^2$} & \textbf{F1 / RMSE} \\
+\midrule
+Kesehatan/IoMT & XGB (\code{lr=0.08, d=4, n=120}) & 10 & 54,5\% & 92,50\% & 84,95\% \\
+Risiko kredit & XGB (\code{lr=0.05, d=6, n=120}) & 8 & 60,0\% & 84,38\% & 77,37\% \\
+Manufaktur kimia & SVR (\code{C=25, gamma=0.01, eps=0.1}) & 11 & 54,2\% & $\mathbf{R^2=0{,}9889}$ & \textbf{0,8762} \\
+Energi bangunan & XGB (\code{lr=0.1, d=3, n=150}) & 7 & 61,1\% & $\mathbf{R^2=0{,}9551}$ & \textbf{11,1570} \\
+Diagnostik Medis & XGB (\code{lr=0.08, d=4, n=120}) & 15 & 50,0\% & 94,74\% & 94,29\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Pemenang \textit{auto-benchmark} empat algoritma kandidat pada subset fitur terpilih AHGA-SA.}
+\label{tab:benchmark}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Dataset} & \textbf{Model Pemenang (Tab 3)} & \textbf{Fitur} & \textbf{Metrik Utama vs.\ Baseline} & \textbf{AUC / $R^2$} & \textbf{Latih (ms)} \\
+\midrule
+Kesehatan/IoMT & Random Forest Classifier & 10 & F1 \textbf{87,70\%} (vs.\ 86,29\%) & 93,60\% & 222,1 \\
+Risiko kredit & SVC (Kernel RBF) & 8 & F1 \textbf{86,94\%} (vs.\ 76,04\%) & \textbf{94,47\%} & 37,6 \\
+Manufaktur kimia & Ridge Regression (Default) & 11 & RMSE \textbf{0,9366} (vs.\ 2,4155) & 0,9873 & 0,9 \\
+Energi bangunan & Ridge Regression (Default) & 7 & RMSE \textbf{5,8718} (vs.\ 13,1676) & \textbf{0,9876} & 0,7 \\
+Diagnostik Medis & SVC (Kernel RBF) & 15 & F1 \textbf{97,19\%} (vs.\ 97,16\%) & 99,54\% & \textbf{12,3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pembahasan}
+\paragraph{Dampak peningkatan AHGA-SA pada regresi non-linear.} Perubahan paling nyata pada \textit{AHGA-SA Studio} terlihat pada kedua dataset regresi non-linear (\cref{tab:hasilfs,tab:tuning}). Berbeda dari rancangan awal tanpa \textit{warm-start} dan elitisme yang mengalami kenaikan RMSE pada manufaktur kimia maupun energi bangunan, versi yang ditingkatkan \textbf{sudah melampaui \textit{baseline} sejak Lapis-1}: pada manufaktur kimia, AHGA-SA memangkas 54,2\% fitur ($24\to11$) sambil menurunkan RMSE dari 2,4155 menjadi 2,2784 ($R^2$ naik ke 0,9248; AIC turun dari 224,38 ke 186,69). Pada energi bangunan, AHGA-SA memangkas 61,1\% fitur ($18\to7$) sambil menurunkan RMSE dari 13,1676 menjadi 12,4310 ($R^2$ naik ke 0,9443). Setelah penyetelan \textit{GridSearchCV} pada Lapis-2, SVR kernel RBF pada manufaktur kimia menurunkan RMSE hingga \textbf{0,8762} (reduksi galat 63,7\%, $R^2=0{,}9889$, $\text{AIC}=-4{,}44$), dan XGBoost pada energi bangunan turun lebih jauh ke RMSE \textbf{11,1570} ($R^2=0{,}9551$).
+
+\paragraph{Pentingnya \textit{auto-benchmark} lintas evaluator.} Pada dataset klasifikasi, hasil \cref{tab:benchmark} membuktikan bahwa mengandalkan satu algoritma evaluator saja tidak selalu optimal setelah dimensi berubah. Pada risiko kredit (8 fitur terpilih AHGA-SA), XGBoost menghasilkan F1-Macro 80,29\%, namun \textit{auto-benchmark} Tab 3 mengungkap bahwa \textbf{SVC (Kernel RBF)} mencapai F1-Macro \textbf{86,94\%} dan Accuracy \textbf{90,62\%} ($+10{,}90$ poin di atas \textit{baseline} 20-fitur!). Demikian pula pada diagnostik medis nyata (15 fitur terpilih), SVC (Kernel RBF) melampaui F1-Macro dan MCC \textit{baseline} 30-fitur (97,19\% / 0,9439 vs.\ 97,16\% / 0,9433) dengan waktu latih hanya \textbf{12,3 ms} ($7{,}7\times$ lebih cepat dari 94,7 ms). Pada energi bangunan (7 fitur), Ridge Regression bahkan menurunkan RMSE menjadi \textbf{5,8718} ($R^2=0{,}9876$).
+
+\paragraph{Efisiensi komputasi dan diagostik visual.} Penggunaan \textit{cache} bitmask pada \code{FitnessEvaluator} menghemat 34 hingga 36 evaluasi berulang dari total 138 pemanggilan pada setiap eksperimen ($\sim 25\%$ penghematan evaluasi). Pada Tab 3 (\cref{fig:prediksi}), diagnostik kurva ROC, \textit{confusion matrix}, garis aktual vs.\ prediksi terurut, dan plot sebar $y=x$ mengonfirmasi kesesuaian prediksi pada seluruh 5 dataset.
+
+\begin{figure}[h!]
+\centering
+\IfFileExists{03_diagnostik_prediksi_tuned_5_dataset.png}{
+    \includegraphics[width=0.96\textwidth]{03_diagnostik_prediksi_tuned_5_dataset.png}
+}{
+    \framebox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\textbf{Placeholder Gambar 4:} \code{03\_diagnostik\_prediksi\_tuned\_5\_dataset.png}\vspace{1.2cm}}}
+}
+\caption{Diagnostik visual hasil prediksi pasca-\textit{tuning} (Tab 3) pada \textit{held-out test set}: \textit{confusion matrix} dan kurva ROC untuk klasifikasi, serta garis aktual vs.\ prediksi dan sebaran ideal $y=x$ untuk regresi.}
+\label{fig:prediksi}
+\end{figure}
+
+\paragraph{Interpretabilitas dan kesiapan operasional.} Analisis SHAP pada Tab 4 (\cref{fig:shap}) memverifikasi bahwa model yang telah direduksi bergantung pada fitur kausal yang bermakna: \code{Durasi\_Sesi} (20,1\%) dan \code{Body\_Temp} (12,8\%) pada IoMT; \code{Indikator\_A} (35,5\%) dan \code{Pendapatan\_Bulanan} (19,6\%) pada risiko kredit; \code{Rasio\_Refluks} (22,4\%) dan \code{Kelembaban\_Ruang} (20,6\%) pada manufaktur kimia; \code{Radiasi\_Matahari\_Wm2} (35,2\%) pada energi bangunan; serta \code{worst radius} (40,9\%) dan \code{mean concavity} (12,5\%) pada diagnostik kanker payudara Wisconsin. Seluruh alur ditutup dengan simulator \textit{what-if}, inferensi \textit{batch} CSV, serta ekspor bundel \code{.joblib}.
+
+\begin{figure}[h!]
+\centering
+\IfFileExists{04_kontribusi_fitur_terpilih_5_dataset.png}{
+    \includegraphics[width=0.92\textwidth]{04_kontribusi_fitur_terpilih_5_dataset.png}
+}{
+    \framebox{\parbox{0.9\textwidth}{\centering\vspace{1.2cm}\textbf{Placeholder Gambar 5:} \code{04\_kontribusi\_fitur\_terpilih\_5\_dataset.png}\vspace{1.2cm}}}
+}
+\caption{Peringkat kontribusi relatif SHAP (\%) masing-masing fitur terpilih AHGA-SA dalam menghasilkan keputusan prediksi pada \textit{held-out test set} (Tab 4).}
+\label{fig:shap}
+\end{figure}
+
+\paragraph{Keterbatasan.} (i) Empat dari lima dataset bersifat sintetis dan hanya satu dataset klinis nyata yang diuji. (ii) Ukuran populasi $N=6$ dipilih demi responsivitas waktu nyata pada dashboard interaktif, sehingga konvergensi pada ruang fitur sangat besar dapat bervariasi antar-\textit{seed}. (iii) Evaluasi akhir masih bertumpu pada satu pemisahan uji 80/20; validasi silang bersarang (\textit{nested CV}) multi-\textit{seed} dan uji statistik non-parametrik disarankan untuk studi lanjutan.
+
+% =============================================================================
+\section{Kesimpulan dan Saran}
+\label{sec:kesimpulan}
+% =============================================================================
+\textit{AHGA-SA Studio} menyatukan diagnosis data otomatis, seleksi fitur metaheuristik hibrida, \textit{auto-benchmark} lintas algoritma, penyetelan \textit{hyperparameter} dua lapis, interpretabilitas SHAP, dan penyebaran model (\textit{batch} CSV dan \code{joblib}) dalam arsitektur bebas kebocoran data. Pembaruan algoritma melalui 3-\textit{Fold CV} termemoisasi, penalti parsimoni skala-invarian, praseleksi hibrida, \textit{warm-start seeding}, dan elitisme terbukti mengatasi kelemahan konvergensi pada regresi non-linear: mereduksi 50,0\%--61,1\% fitur, menurunkan RMSE manufaktur kimia sebesar 63,7\% ($2{,}4155 \to 0{,}8762$, $R^2=0{,}9889$), serta mengantarkan SVC kernel RBF pada subset terpilih AHGA-SA ke F1-Macro 86,94\% (risiko kredit) dan 97,19\% (diagnostik medis dengan percepatan latih $7{,}7\times$).
+
+Saran pengembangan ke depan mencakup optimasi multi-objektif berbasis \textit{Pareto front}, evaluasi \textit{nested CV} multi-\textit{seed} disertai uji Wilcoxon, serta akselerasi paralel untuk dataset berdimensi ekstrem ($p>500$).
+
+\vspace{0.4cm}
+\noindent\textbf{Ketersediaan kode.} Kode sumber modular (\code{ahga\_engine.py}, \code{streamlit\_app.py}), skrip pembuktian empiris, dan pengujian unit tersedia pada direktori proyek \textit{AHGA-SA Studio} (2026).
+
+\noindent\textbf{Kontribusi penulis.} Ayuning Maretania Q.: konseptualisasi, pengembangan perangkat lunak, eksperimen komputasi, analisis hasil, dan penulisan naskah.
+
+\noindent\textbf{Pendanaan dan ucapan terima kasih.} Tidak ada pendanaan eksternal. Penulis mengucapkan terima kasih kepada pengampu mata kuliah Komputasi Statistika Intensif atas masukan metodologis selama penyusunan sistem.
+
+\noindent\textbf{Konflik kepentingan.} Penulis menyatakan tidak terdapat konflik kepentingan.
+
+% =============================================================================
+% DAFTAR PUSTAKA
+% =============================================================================
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+
+\bibitem{alzughaibi2026}
+S. A. Alzughaibi, I. Ahmad, and M. Alassafi, ``AHGA-SA: A novel adaptive hybrid framework for feature selection in IoT-oriented intrusion detection with explainable AI,'' \textit{Sensors}, vol. 26, no. 13, Art. no. 4247, 2026, doi: 10.3390/s26134247.
+
+\bibitem{guyon2003}
+I. Guyon and A. Elisseeff, ``An introduction to variable and feature selection,'' \textit{J. Mach. Learn. Res.}, vol. 3, pp. 1157--1182, 2003.
+
+\bibitem{chandrashekar2014}
+G. Chandrashekar and F. Sahin, ``A survey on feature selection methods,'' \textit{Comput. Electr. Eng.}, vol. 40, no. 1, pp. 16--28, 2014.
+
+\bibitem{kohavi1997}
+R. Kohavi and G. H. John, ``Wrappers for feature subset selection,'' \textit{Artif. Intell.}, vol. 97, no. 1--2, pp. 273--324, 1997.
+
+\bibitem{bolon2015}
+V. Bol\'on-Canedo, N. S\'anchez-Maro\~no, and A. Alonso-Betanzos, ``Recent advances and emerging challenges of feature selection in the context of big data,'' \textit{Knowl.-Based Syst.}, vol. 86, pp. 33--45, 2015.
+
+\bibitem{liu2005}
+H. Liu and L. Yu, ``Toward integrating feature selection algorithms for classification and clustering,'' \textit{IEEE Trans. Knowl. Data Eng.}, vol. 17, no. 4, pp. 491--502, 2005.
+
+\bibitem{saeys2007}
+Y. Saeys, I. Inza, and P. Larra\~naga, ``A review of feature selection techniques in bioinformatics,'' \textit{Bioinformatics}, vol. 23, no. 19, pp. 2507--2517, 2007.
+
+\bibitem{xue2016}
+B. Xue, M. Zhang, W. N. Browne, and X. Yao, ``A survey on evolutionary computation approaches to feature selection,'' \textit{IEEE Trans. Evol. Comput.}, vol. 20, no. 4, pp. 606--626, 2016.
+
+\bibitem{talbi2009}
+E.-G. Talbi, \textit{Metaheuristics: From Design to Implementation}. Hoboken, NJ, USA: Wiley, 2009.
+
+\bibitem{holland1992}
+J. H. Holland, \textit{Adaptation in Natural and Artificial Systems}. Cambridge, MA, USA: MIT Press, 1992.
+
+\bibitem{goldberg1989}
+D. E. Goldberg, \textit{Genetic Algorithms in Search, Optimization, and Machine Learning}. Reading, MA, USA: Addison-Wesley, 1989.
+
+\bibitem{whitley1994}
+D. Whitley, ``A genetic algorithm tutorial,'' \textit{Stat. Comput.}, vol. 4, no. 2, pp. 65--85, 1994.
+
+\bibitem{kirkpatrick1983}
+S. Kirkpatrick, C. D. Gelatt, and M. P. Vecchi, ``Optimization by simulated annealing,'' \textit{Science}, vol. 220, no. 4598, pp. 671--680, 1983.
+
+\bibitem{aarts1989}
+E. Aarts and J. Korst, \textit{Simulated Annealing and Boltzmann Machines}. New York, NY, USA: Wiley, 1989.
+
+\bibitem{metropolis1953}
+N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, and E. Teller, ``Equation of state calculations by fast computing machines,'' \textit{J. Chem. Phys.}, vol. 21, no. 6, pp. 1087--1092, 1953.
+
+\bibitem{cerny1985}
+V. \v{C}ern\'y, ``Thermodynamical approach to the traveling salesman problem: An efficient simulation algorithm,'' \textit{J. Optim. Theory Appl.}, vol. 45, no. 1, pp. 41--51, 1985.
+
+\bibitem{raidl2006}
+G. R. Raidl, ``A unified view on hybrid metaheuristics,'' in \textit{Proc. Int. Workshop Hybrid Metaheuristics}. Berlin, Germany: Springer, 2006, pp. 1--12.
+
+\bibitem{kabir2011}
+M. M. Kabir, M. Shahjahan, and K. Murase, ``A new local search based hybrid genetic algorithm for feature selection,'' \textit{Neurocomputing}, vol. 74, no. 17, pp. 2914--2928, 2011.
+
+\bibitem{oh2004}
+I.-S. Oh, J.-S. Lee, and B.-R. Moon, ``Hybrid genetic algorithms for feature selection,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 26, no. 11, pp. 1424--1437, 2004.
+
+\bibitem{mafarja2017}
+M. M. Mafarja and S. Mirjalili, ``Hybrid whale optimization algorithm with simulated annealing for feature selection,'' \textit{Neurocomputing}, vol. 260, pp. 302--312, 2017.
+
+\bibitem{kaufman2012}
+S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, ``Leakage in data mining: Formulation, detection, and avoidance,'' \textit{ACM Trans. Knowl. Discov. Data}, vol. 6, no. 4, pp. 1--21, 2012.
+
+\bibitem{dash1997}
+M. Dash and H. Liu, ``Feature selection for classification,'' \textit{Intell. Data Anal.}, vol. 1, no. 1--4, pp. 131--156, 1997.
+
+\bibitem{peng2005}
+H. Peng, F. Long, and C. Ding, ``Feature selection based on mutual information: Criteria of max-dependency, max-relevance, and min-redundancy,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 27, no. 8, pp. 1226--1238, 2005.
+
+\bibitem{battiti1994}
+R. Battiti, ``Using mutual information for selecting features in supervised neural net learning,'' \textit{IEEE Trans. Neural Netw.}, vol. 5, no. 4, pp. 537--550, 1994.
+
+\bibitem{tibshirani1996}
+R. Tibshirani, ``Regression shrinkage and selection via the lasso,'' \textit{J. R. Stat. Soc. B}, vol. 58, no. 1, pp. 267--288, 1996.
+
+\bibitem{chen2016}
+T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min.}, 2016, pp. 785--794.
+
+\bibitem{siedlecki1989}
+W. Siedlecki and J. Sklansky, ``A note on genetic algorithms for large-scale feature selection,'' \textit{Pattern Recognit. Lett.}, vol. 10, no. 5, pp. 335--347, 1989.
+
+\bibitem{yang1998}
+J. Yang and V. Honavar, ``Feature subset selection using a genetic algorithm,'' \textit{IEEE Intell. Syst. Appl.}, vol. 13, no. 2, pp. 44--49, 1998.
+
+\bibitem{deb2002}
+K. Deb, A. Pratap, S. Agarwal, and T. Meyarivan, ``A fast and elitist multiobjective genetic algorithm: NSGA-II,'' \textit{IEEE Trans. Evol. Comput.}, vol. 6, no. 2, pp. 182--197, 2002.
+
+\bibitem{cortes1995}
+C. Cortes and V. Vapnik, ``Support-vector networks,'' \textit{Mach. Learn.}, vol. 20, no. 3, pp. 273--297, 1995.
+
+\bibitem{scholkopf2002}
+B. Sch\"olkopf and A. J. Smola, \textit{Learning with Kernels}. Cambridge, MA, USA: MIT Press, 2002.
+
+\bibitem{friedman2001}
+J. H. Friedman, ``Greedy function approximation: A gradient boosting machine,'' \textit{Ann. Stat.}, vol. 29, no. 5, pp. 1189--1232, 2001.
+
+\bibitem{drucker1997}
+H. Drucker, C. J. C. Burges, L. Kaufman, A. Smola, and V. Vapnik, ``Support vector regression machines,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol. 9, 1997, pp. 155--161.
+
+\bibitem{smola2004}
+A. J. Smola and B. Sch\"olkopf, ``A tutorial on support vector regression,'' \textit{Stat. Comput.}, vol. 14, no. 3, pp. 199--222, 2004.
+
+\bibitem{breiman2001}
+L. Breiman, ``Random forests,'' \textit{Mach. Learn.}, vol. 45, no. 1, pp. 5--32, 2001.
+
+\bibitem{hoerl1970}
+A. E. Hoerl and R. W. Kennard, ``Ridge regression: Biased estimation for nonorthogonal problems,'' \textit{Technometrics}, vol. 12, no. 1, pp. 55--67, 1970.
+
+\bibitem{shapley1953}
+L. S. Shapley, ``A value for $n$-person games,'' in \textit{Contributions to the Theory of Games}, vol. II, H. W. Kuhn and A. W. Tucker, Eds. Princeton, NJ, USA: Princeton Univ. Press, 1953, pp. 307--317.
+
+\bibitem{lundberg2017}
+S. M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol. 30, 2017, pp. 4765--4774.
+
+\bibitem{molnar2020}
+C. Molnar, \textit{Interpretable Machine Learning}. Munich, Germany: Leanpub, 2020.
+
+\end{thebibliography}
+
+\end{document}

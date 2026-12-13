@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AHGA-SA Studio — Interactive Showcase &amp; Technical Guide</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-soft: #f1f5f9;
+    --navy: #0f172a;
+    --ink: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --violet: #7c3aed;
+    --violet-soft: #f5f3ff;
+    --red: #dc2626;
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  code, pre {
+    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  code {
+    background: var(--surface-soft);
+    padding: 0.12rem 0.42rem;
+    border-radius: 5px;
+    font-size: 0.88em;
+    color: var(--navy);
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Sticky Top Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 1.05rem;
+  }
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+  }
+  .nav-links {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.38rem 0.72rem;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .audience-switch {
+    display: inline-flex;
+    background: var(--surface-soft);
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .audience-btn {
+    border: none;
+    background: transparent;
+    padding: 0.35rem 0.8rem;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .audience-btn.active {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #172554 100%);
+    color: #f8fafc;
+    padding: 3.6rem 1.5rem 3.2rem;
+    border-bottom: 4px solid var(--blue);
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #93c5fd;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.18;
+    font-weight: 800;
+  }
+  .hero p {
+    max-width: 780px;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    margin: 0 0 1.8rem;
+  }
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+  }
+  .hero-kpi {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 3px solid #60a5fa;
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+  }
+  .hero-kpi.green { border-top-color: #34d399; }
+  .hero-kpi.amber { border-top-color: #fbbf24; }
+  .hero-kpi.violet { border-top-color: #a78bfa; }
+  .hero-kpi .k-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    font-weight: 700;
+  }
+  .hero-kpi .k-val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0.25rem 0;
+    color: #ffffff;
+  }
+  .hero-kpi .k-sub {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+  }
+
+  /* Sections */
+  section {
+    padding: 3rem 1.5rem;
+  }
+  section.alt-bg {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .sec-head {
+    margin-bottom: 1.8rem;
+  }
+  .sec-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.45rem;
+  }
+  .sec-head h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.65rem;
+    color: var(--navy);
+  }
+  .sec-head p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 780px;
+  }
+
+  /* Grid & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.2rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.1rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow);
+  }
+  .card.top-blue { border-top: 4px solid var(--blue); }
+  .card.top-green { border-top: 4px solid var(--green); }
+  .card.top-amber { border-top: 4px solid var(--amber); }
+  .card.top-violet { border-top: 4px solid var(--violet); }
+  .card h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1.08rem;
+    color: var(--navy);
+  }
+  .card p, .card li {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .card ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.15rem;
+  }
+  .card li { margin-bottom: 0.35rem; }
+
+  /* Dual perspective callouts */
+  .mode-box {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 9px;
+    font-size: 0.89rem;
+  }
+  .mode-awam {
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: #78350f;
+  }
+  .mode-sci {
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+  }
+  .mode-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+  body.view-awam .only-sci { display: none; }
+  body.view-sci .only-awam { display: none; }
+
+  /* Interactive Dashboard Walkthrough Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 0.65rem 1.05rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .tab-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .mock-window {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+  .mock-chrome {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+  }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mock-body {
+    padding: 1.4rem;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 1.3rem;
+  }
+  @media (max-width: 860px) {
+    .mock-body { grid-template-columns: 1fr; }
+  }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.8rem; }
+  .pill {
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 0.24rem 0.6rem;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: var(--navy);
+  }
+  .pill.blue { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue); }
+  .pill.green { background: var(--green-soft); border-color: #a7f3d0; color: var(--green); }
+
+  /* Interactive Decision Rule Simulator */
+  .sim-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+  }
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .sim-grid { grid-template-columns: 1fr; }
+  }
+  .ctrl-row { margin-bottom: 0.95rem; }
+  .ctrl-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+  .ctrl-row input[type="range"], .ctrl-row select {
+    width: 100%;
+    accent-color: var(--blue);
+  }
+  .ctrl-row select {
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .decision-output {
+    background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+    border: 1px solid #93c5fd;
+    border-radius: 12px;
+    padding: 1.2rem;
+  }
+  .rule-step {
+    background: rgba(255, 255, 255, 0.85);
+    border-left: 4px solid var(--blue);
+    padding: 0.55rem 0.8rem;
+    border-radius: 6px;
+    margin-top: 0.55rem;
+    font-size: 0.86rem;
+  }
+  .rule-step.green { border-left-color: var(--green); }
+
+  /* AHGA-SA Stepper */
+  .stepper-btns {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .step-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0.55rem 0.95rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .step-pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .formula {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 0.8rem 1rem;
+    border-radius: 9px;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 0.86rem;
+    overflow-x: auto;
+    margin: 0.65rem 0;
+  }
+
+  /* Algorithm Accordion / Filter */
+  .algo-filter {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+  .algo-filter button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .algo-filter button.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .algo-card { display: block; }
+  .algo-card.hidden { display: none; }
+  .algo-steps {
+    margin: 0.55rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.87rem;
+    color: var(--ink);
+  }
+  .algo-steps li { margin-bottom: 0.28rem; }
+  .param-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+  .param-chip {
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 0.18rem 0.5rem;
+    border-radius: 5px;
+    color: var(--navy);
+  }
+
+  /* Benchmark Table */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 0.75rem 0.9rem;
+    font-weight: 700;
+  }
+  td {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .win { color: var(--green); font-weight: 800; }
+
+  footer {
+    background: var(--navy);
+    color: #94a3b8;
+    text-align: center;
+    padding: 2rem 1.5rem 4.5rem;
+    font-size: 0.88rem;
+  }
+
+  /* =========================================================
+     PRIVATE STEALTH PRESENTER TELEPROMPTER (BOTTOM-RIGHT MIC)
+     ========================================================= */
+  .mic-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9999;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.42);
+    color: rgba(248, 250, 252, 0.82);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    transition: all 0.2s ease;
+  }
+  .mic-fab:hover {
+    opacity: 1;
+    background: rgba(29, 78, 216, 0.92);
+    color: #ffffff;
+    transform: scale(1.06);
+  }
+  .mic-fab.active {
+    background: var(--blue);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.22);
+  }
+  .prompter-drawer {
+    position: fixed;
+    right: 18px;
+    bottom: 72px;
+    z-index: 9998;
+    width: min(410px, calc(100vw - 36px));
+    max-height: 68vh;
+    background: rgba(15, 23, 42, 0.94);
+    color: #f1f5f9;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+    backdrop-filter: blur(12px);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .prompter-drawer.open {
+    display: flex;
+    animation: slideUp 0.18s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .prompter-head {
+    padding: 0.65rem 0.9rem;
+    background: rgba(30, 41, 59, 0.9);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .prompter-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+  .prompter-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .p-mini-btn {
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.22rem 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .p-mini-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .prompter-body {
+    padding: 0.9rem 1rem;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .prompter-sec-name {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #34d399;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+  }
+  .prompter-script {
+    margin: 0 0 0.75rem;
+    color: #f8fafc;
+  }
+  .prompter-qa {
+    background: rgba(59, 130, 246, 0.14);
+    border-left: 3px solid #60a5fa;
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+  }
+  .prompter-foot {
+    padding: 0.5rem 0.9rem;
+    background: rgba(30, 41, 59, 0.85);
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body class="view-both">
+
+<!-- TOP NAVIGATION -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>AHGA-SA Studio Guide</span>
+  </div>
+  <nav class="nav-links">
+    <a href="#keunggulan">Keunggulan</a>
+    <a href="#tour">Tur 4 Halaman</a>
+    <a href="#penentuan-tugas">Klasifikasi vs Regresi</a>
+    <a href="#metaheuristik">Algoritma AHGA-SA</a>
+    <a href="#metode-ml">8 Metode ML</a>
+    <a href="#hasil">Bukti Nyata</a>
+  </nav>
+  <div class="audience-switch" title="Pilih gaya penjelasan di halaman">
+    <button class="audience-btn active" onclick="setAudienceMode('both', this)">Lengkap</button>
+    <button class="audience-btn" onclick="setAudienceMode('awam', this)">Bahasa Awam</button>
+    <button class="audience-btn" onclick="setAudienceMode('sci', this)">Mode Scientist</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="intro" data-cue="intro">
+  <div class="container">
+    <span class="hero-badge">Interactive Technical Showcase &amp; Presenter Kit</span>
+    <h1>AHGA-SA Studio: Optimasi Dua Lapis &amp; Seleksi Fitur Metaheuristik</h1>
+    <p>
+      Platform terpadu berbasis Python &amp; Streamlit yang membersihkan variabel pengganggu secara otomatis,
+      menemukan subset fitur paling informatif dengan <em>Adaptive Hybrid Genetic Algorithm–Simulated Annealing</em>,
+      mengadu 4 algoritma prediktif sekaligus, dan menjelaskan alasan setiap prediksi melalui SHAP.
+    </p>
+    <div class="hero-kpis">
+      <div class="hero-kpi green">
+        <div class="k-label">Reduksi Dimensi</div>
+        <div class="k-val">50% – 61%</div>
+        <div class="k-sub">Membuang fitur derau &amp; redundan di 5 dataset</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="k-label">Regresi Manufaktur Kimia</div>
+        <div class="k-val">-63,7% RMSE</div>
+        <div class="k-sub">2,4155 &rarr; 0,8762 (R&sup2; naik ke 0,9889)</div>
+      </div>
+      <div class="hero-kpi amber">
+        <div class="k-label">Auto-Benchmark Kredit</div>
+        <div class="k-val">86,94% F1</div>
+        <div class="k-sub">SVC RBF ungguli Baseline +10,90 poin</div>
+      </div>
+      <div class="hero-kpi violet">
+        <div class="k-label">Diagnostik Medis Nyata</div>
+        <div class="k-val">7,7&times; Cepat</div>
+        <div class="k-sub">F1 97,19% hanya dalam 12,3 ms (15/30 fitur)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: KEUNGGULAN DASHBOARD -->
+<section id="keunggulan" data-cue="keunggulan">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Mengapa Dashboard Ini Unggul?</span>
+      <h2>6 Keunggulan Utama AHGA-SA Studio Dibanding Skrip Biasa</h2>
+      <p>Dirancang agar mudah dipahami pengguna non-teknis namun tetap lolos audit metodologi para ilmuwan data.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card top-blue">
+        <h3>1. Protokol Anti-Leakage 3 Lapis</h3>
+        <p>Data uji 20% dikunci sejak baris pertama. <code>OrdinalEncoder</code>, imputasi median, dan <code>StandardScaler</code> hanya di-fit pada partisi latih.</p>
+        <div class="mode-box mode-awam only-awam">
+          <span class="mode-label">Untuk Awam</span>
+          Ibarat ujian sekolah: kunci jawaban (data uji) disimpan di brankas, tidak pernah diintip saat belajar maupun latihan.
+        </div>
+        <div class="mode-box mode-sci only-sci">
+          <span class="mode-label">Untuk Scientist</span>
+          Menghilangkan kebocoran kategori &amp; distribusi statistik (80/20 luar, 80/20 dalam atau 3-Fold Stratified/K-Fold CV) sesuai protokol Kaufman dkk. (2012).
+        </div>
+      </div>
+
+      <div class="card top-green">
+        <h3>2. AHGA-SA Generasi Baru + Warm-Start</h3>
+        <p>Menggabungkan praseleksi hibrida (XGBoost + Mutual Info + |r|), <em>warm-start seeding</em>, elitisme, dan penalti parsimoni &lambda; = 0,005.</p>
+        <div class="mode-box mode-awam only-awam">
+          <span class="mode-label">Untuk Awam</span>
+          Bukan menebak acak dari nol—sistem langsung membawa kandidat bumbu terbaik di awal lalu membuang sisanya secara cerdas.
+        </div>
+        <div class="mode-box mode-sci only-sci">
+          <span class="mode-label">Untuk Scientist</span>
+          Objektif skala-invarian <code>-RMSE/RMSE_base - &lambda;(k/p)</code> &amp; cache bitmask (hemat ~25% evaluasi) mencegah kemunduran RMSE di regresi non-linear.
+        </div>
+      </div>
+
+      <div class="card top-amber">
+        <h3>3. Optimasi Dua Lapis + Auto-Benchmark</h3>
+        <p>Mengoptimalkan <strong>ruang fitur (Lapis-1)</strong> lalu mengadu 4 model &amp; menyetel parameter via <strong>GridSearchCV (Lapis-2)</strong> dengan tabel ablasi.</p>
+        <div class="mode-box mode-awam only-awam">
+          <span class="mode-label">Untuk Awam</span>
+          Bisa langsung melihat bukti angka sebelum dan sesudah dioptimasi, sekaligus otomatis mencari juara dari 4 algoritma berbeda.
+        </div>
+        <div class="mode-box mode-sci only-sci">
+          <span class="mode-label">Untuk Scientist</span>
+          Sering kali subset fitur bersih mengubah model optimal (mis. SVC RBF atau Ridge mengalahkan XGBoost evaluator awal).
+        </div>
+      </div>
+
+      <div class="card top-violet">
+        <h3>4. Diagnosis Tugas &amp; Model Otomatis</h3>
+        <p>Mengenali tugas Klasifikasi vs Regresi, ketimpangan kelas (&lt;25%), multikolinearitas (|r|&gt;0,80), serta kolom ID yang berisiko bocor.</p>
+        <div class="mode-box mode-awam only-awam">
+          <span class="mode-label">Untuk Awam</span>
+          Cukup unggah CSV—dashboard berperan seperti dokter yang langsung tahu jenis penyakit data dan obat terbaiknya.
+        </div>
+        <div class="mode-box mode-sci only-sci">
+          <span class="mode-label">Untuk Scientist</span>
+          Mencegah <em>Accuracy Paradox</em> pada data tidak seimbang dengan mengalihkan objektif secara otomatis ke F1-Macro.
+        </div>
+      </div>
+
+      <div class="card top-blue">
+        <h3>5. Arsitektur Cepat (@st.fragment)</h3>
+        <p>Pemisahan <code>ahga_engine.py</code> &amp; <code>streamlit_app.py</code>, caching SHAP, dan fragmen terisolasi agar simulasi berjalan dalam hitungan milidetik.</p>
+        <div class="mode-box mode-awam only-awam">
+          <span class="mode-label">Untuk Awam</span>
+          Saat menggeser slider atau mengetik angka simulasi, layar tidak memuat ulang dari awal dan tidak lemot.
+        </div>
+        <div class="mode-box mode-sci only-sci">
+          <span class="mode-label">Untuk Scientist</span>
+          <code>KernelExplainer</code> dibatasi dengan <code>shap.sample</code> &amp; di-cache; <code>TreeExplainer</code>/<code>LinearExplainer</code> dipakai untuk model pohon/linier.
+        </div>
+      </div>
+
+      <div class="card top-green">
+        <h3>6. Siap Produksi: Batch CSV &amp; Joblib</h3>
+        <p>Tab 4 menyediakan simulator <em>what-if</em>, unggah CSV massal tanpa target, unduh laporan Markdown, dan ekspor pipeline <code>.joblib</code>.</p>
+        <div class="mode-box mode-awam only-awam">
+          <span class="mode-label">Untuk Awam</span>
+          Hasil penelitian tidak berhenti jadi grafik—file model bisa langsung dipakai memprediksi ribuan data pelanggan atau pasien baru.
+        </div>
+        <div class="mode-box mode-sci only-sci">
+          <span class="mode-label">Untuk Scientist</span>
+          Bundel <code>joblib</code> menyimpan encoder, imputer, scaler, indeks fitur terpilih, dan estimator tertuning dalam satu artefak konsisten.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: TOUR 4 HALAMAN DASHBOARD -->
+<section class="alt-bg" id="tour" data-cue="tour">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Bedah Halaman Dashboard</span>
+      <h2>Apa Saja yang Ditampilkan, Diatur, dan Alasannya di Setiap Tab</h2>
+      <p>Klik masing-masing tab di bawah untuk meninjau komponen kontrol (atas) dan keluaran analitis (bawah) pada dashboard Streamlit.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="openDashTab('t1', this)">Tab 1 · Eksplorasi &amp; Diagnosis</button>
+      <button class="tab-btn" onclick="openDashTab('t2', this)">Tab 2 · Seleksi Fitur (AHGA-SA)</button>
+      <button class="tab-btn" onclick="openDashTab('t3', this)">Tab 3 · Benchmark &amp; Tuning</button>
+      <button class="tab-btn" onclick="openDashTab('t4', this)">Tab 4 · SHAP, Simulasi &amp; Ekspor</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div id="t1" class="tab-panel active">
+      <div class="mock-window">
+        <div class="mock-chrome">
+          <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+          <span>streamlit_app.py &mdash; Tab 1: Eksplorasi &amp; Diagnosis Data</span>
+          <span>Status: Lencana 1 Aktif</span>
+        </div>
+        <div class="mock-body">
+          <div>
+            <h3>Apa yang Diatur Pengguna?</h3>
+            <div class="pill-list">
+              <span class="pill blue">Sumber: 5 Bawaan / Unggah CSV</span>
+              <span class="pill blue">Variabel Target (y)</span>
+              <span class="pill blue">Kolom ID / Leakage (Otomatis Terdeteksi)</span>
+              <span class="pill">Jumlah Bin Histogram / Plot Box vs Violin</span>
+              <span class="pill">Pilihan Fitur Heatmap (Default 14)</span>
+            </div>
+            <h3>Apa yang Ditampilkan?</h3>
+            <ul>
+              <li><strong>4 Kartu KPI Sejajar:</strong> Total Observasi (n), Jumlah Prediktor (p numerik/kategorik), Kelengkapan Data (%), dan Pasangan Multikolinearitas (|r| &gt; 0,80).</li>
+              <li><strong>Distribusi Target &amp; Plot X vs y:</strong> Batang persentase/Histogram+Box dan Boxplot/Violin atau Scatter+Garis Tren Linier.</li>
+              <li><strong>Panel Tabular:</strong> Heatmap Korelasi, Statistik Deskriptif, Sampel Data, Missing (%) Progress Bar, &amp; Ranking Korelasi vs Target.</li>
+              <li><strong>Kartu Rekomendasi Otomatis:</strong> Badge tugas, model utama, pembanding, dan metrik fitness.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Mengapa Komponen Ini Penting?</h3>
+            <div class="mode-box mode-awam">
+              <span class="mode-label">Penjelasan Sederhana</span>
+              Sebelum memasak, kita cek dulu bahan-bahannya: ada bahan busuk (missing), bahan kembar (korelasi tinggi), atau kolom nomor urut yang bikin model menyontek. Dashboard langsung memberi saran alat masak terbaik.
+            </div>
+            <div class="mode-box mode-sci" style="margin-top:0.8rem">
+              <span class="mode-label">Alasan Metodologis</span>
+              Deteksi dini kolom ID (<code>suggest_id_columns</code>) mencegah kebocoran target. Pengecekan rasio kelas minoritas (&lt;25%) dan jumlah pasangan |r|&gt;0,80 mengarahkan pemilihan evaluator tahan kolinearitas (SVR RBF/XGBoost) dan metrik yang adil.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div id="t2" class="tab-panel">
+      <div class="mock-window">
+        <div class="mock-chrome">
+          <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+          <span>streamlit_app.py &mdash; Tab 2: Seleksi Fitur Metaheuristik</span>
+          <span>Status: GA vs SA vs AHGA-SA</span>
+        </div>
+        <div class="mock-body">
+          <div>
+            <h3>Apa yang Diatur Pengguna?</h3>
+            <div class="pill-list">
+              <span class="pill blue">Tugas &amp; Model Evaluator</span>
+              <span class="pill blue">Metrik Fitness (Acc/F1/Neg-RMSE/R&sup2;)</span>
+              <span class="pill green">Protokol: 3-Fold CV vs Holdout 16%</span>
+              <span class="pill green">Bobot Parsimoni (&lambda; = 0,005)</span>
+              <span class="pill">Praseleksi Hibrida &amp; Estimator</span>
+              <span class="pill">Populasi N, Generasi, Cr, Mr, T0, &alpha;, Seed</span>
+            </div>
+            <h3>Apa yang Ditampilkan?</h3>
+            <ul>
+              <li><strong>Live Progress Status (<code>st.status</code>):</strong> Log langkah per metode + jumlah <em>cache hits</em>.</li>
+              <li><strong>4 KPI Pemenang dengan Sparkline:</strong> Metode terbaik, skor utama + delta vs baseline, rasio fitur tersisa, dan waktu seleksi.</li>
+              <li><strong>4 Visualisasi Inti:</strong> Kurva Konvergensi Fitness, Dinamika Pemangkasan Jumlah Fitur, Grafik Batang Perbandingan Metrik, &amp; Peta Biner Fitur Terpilih.</li>
+              <li><strong>Tabel Ringkasan &amp; Ekspor CSV:</strong> Semua metrik pada <em>held-out test set</em>.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Mengapa Komponen Ini Penting?</h3>
+            <div class="mode-box mode-awam">
+              <span class="mode-label">Penjelasan Sederhana</span>
+              Di sini 3 cara penyaringan fitur (GA, SA, dan gabungan AHGA-SA) diadu langsung. Grafik garis memperlihatkan siapa yang paling cepat pintar dan paling ramping membuang fitur tidak berguna.
+            </div>
+            <div class="mode-box mode-sci" style="margin-top:0.8rem">
+              <span class="mode-label">Alasan Metodologis</span>
+              Protokol 3-Fold CV mencegah subset <em>overfit</em> terhadap split validasi kecil. Peta biner membuktikan konsistensi antar-algoritma, sementara delta vs baseline memvalidasi bahwa reduksi 50%–61% tidak mengorbankan performa uji.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div id="t3" class="tab-panel">
+      <div class="mock-window">
+        <div class="mock-chrome">
+          <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+          <span>streamlit_app.py &mdash; Tab 3: Auto-Benchmark &amp; Tuning 2-Lapis</span>
+          <span>Status: Optimasi Hyperparameter</span>
+        </div>
+        <div class="mock-body">
+          <div>
+            <h3>Apa yang Diatur Pengguna?</h3>
+            <div class="pill-list">
+              <span class="pill blue">Subset Fitur (AHGA-SA/GA/SA/Baseline)</span>
+              <span class="pill blue">Algoritma Prediktif (4 Pilihan)</span>
+              <span class="pill green">Tombol Auto-Benchmark 4 Model</span>
+              <span class="pill">Mode: GridSearchCV K-Fold / Manual Interaktif</span>
+              <span class="pill">Kandidat C, &gamma;, &epsilon;, n_estimators, depth, lr</span>
+            </div>
+            <h3>Apa yang Ditampilkan?</h3>
+            <ul>
+              <li><strong>Leaderboard Auto-Benchmark:</strong> Peringkat otomatis 4 model sekaligus pada subset aktif.</li>
+              <li><strong>Tabel Ablasi 3-Tahap:</strong> Baseline &rarr; Lapis-1 (Seleksi Fitur) &rarr; Lapis-2 (Tuning) lengkap dengan delta &amp; waktu latih.</li>
+              <li><strong>Diagnostik Regresi:</strong> Grafik Garis Aktual vs Prediksi (dengan RangeSlider), Kurva Respons Non-Linear per fitur, Garis Residual, Scatter y=x, &amp; Histogram Residual.</li>
+              <li><strong>Diagnostik Klasifikasi:</strong> Confusion Matrix (opsi normalisasi recall), Kurva Probabilitas, &amp; Kurva ROC + Log CV.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Mengapa Komponen Ini Penting?</h3>
+            <div class="mode-box mode-awam">
+              <span class="mode-label">Penjelasan Sederhana</span>
+              Setelah bumbu inti ketemu, di sinilah kita menyetel "besar kecilnya api kompor" dan mencoba 4 juru masak sekaligus agar hasil tebakannya semirip mungkin dengan kenyataan.
+            </div>
+            <div class="mode-box mode-sci" style="margin-top:0.8rem">
+              <span class="mode-label">Alasan Metodologis</span>
+              Tabel ablasi membuktikan kontribusi independen Lapis-1 dan Lapis-2. Pada regresi kimia, tuning SVR menurunkan RMSE dari 2,2784 menjadi 0,8762. Pada klasifikasi kredit, auto-benchmark menemukan SVC RBF melampaui XGBoost (+6,65 poin).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4 -->
+    <div id="t4" class="tab-panel">
+      <div class="mock-window">
+        <div class="mock-chrome">
+          <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+          <span>streamlit_app.py &mdash; Tab 4: Interpretabilitas, Simulasi &amp; Deployment</span>
+          <span>Status: Siap Produksi</span>
+        </div>
+        <div class="mock-body">
+          <div>
+            <h3>Apa yang Diatur Pengguna?</h3>
+            <div class="pill-list">
+              <span class="pill blue">Input Nilai Fitur Terpilih (Numerik &amp; Dropdown Kategori)</span>
+              <span class="pill blue">Tombol Hitung / Reset ke Median</span>
+              <span class="pill green">Unggah CSV Baru (Batch Inference)</span>
+              <span class="pill">Slider Top-N Atribusi Fitur SHAP</span>
+            </div>
+            <h3>Apa yang Ditampilkan?</h3>
+            <ul>
+              <li><strong>Hasil Prediksi Interaktif + Grafik Probabilitas:</strong> Berjalan di dalam <code>@st.fragment</code> sehingga tidak menghitung ulang SHAP.</li>
+              <li><strong>Pratinjau &amp; Unduh Prediksi Massal CSV:</strong> Memproses sampel baru tanpa kolom target beserta skor confidence (%).</li>
+              <li><strong>Unduhan Artefak Produksi:</strong> File <code>ahga_sa_pipeline.joblib</code> dan laporan <code>laporan_optimasi_ahga_sa.md</code>.</li>
+              <li><strong>Dominasi Fitur SHAP:</strong> Grafik batang kontribusi (%) dan plot sebaran dampak interaktif (nilai tinggi vs rendah).</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Mengapa Komponen Ini Penting?</h3>
+            <div class="mode-box mode-awam">
+              <span class="mode-label">Penjelasan Sederhana</span>
+              Tab ini menjembatani teori ke pemakaian nyata: pengguna bisa mengetes skenario ("jika suhu naik, hasil panen jadi berapa?"), memprediksi file baru sekaligus, dan tahu faktor apa yang paling menentukan keputusan.
+            </div>
+            <div class="mode-box mode-sci" style="margin-top:0.8rem">
+              <span class="mode-label">Alasan Metodologis</span>
+              SHAP memastikan transparansi XAI (Explainable AI) sesuai nilai Shapley, sementara bundel <code>joblib</code> mengemas transformator terisolasi untuk mencegah pergeseran skala saat deployment.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: ALGORITMA PENENTUAN TUGAS (KLASIFIKASI VS REGRESI) -->
+<section id="penentuan-tugas" data-cue="penentuan">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Mesin Diagnosis Data</span>
+      <h2>Bagaimana Sistem Menentukan Klasifikasi vs. Regresi &amp; Model Terbaik?</h2>
+      <p>Diambil langsung dari fungsi <code>analyze_and_recommend()</code> di <code>ahga_engine.py</code>. Coba ubah nilai di simulator sebelah kiri untuk melihat keputusan otomatis dashboard!</p>
+    </div>
+
+    <div class="sim-box">
+      <div class="sim-grid">
+        <div>
+          <h3 style="margin-top:0">Simulator Aturan Diagnosis Otomatis</h3>
+          <div class="ctrl-row">
+            <label>Tipe Kolom Target (y)</label>
+            <select id="sim-dtype" onchange="updateDecisionSim()">
+              <option value="float">Bilangan Desimal / Kontinu (float)</option>
+              <option value="int">Bilangan Bulat (integer)</option>
+              <option value="cat">Teks / Kategori / Boolean (object/bool)</option>
+            </select>
+          </div>
+          <div class="ctrl-row">
+            <label><span>Jumlah Nilai Unik Target (n_unique)</span><span id="lbl-uniq">2</span></label>
+            <input type="range" id="sim-uniq" min="2" max="100" value="2" oninput="updateDecisionSim()" />
+          </div>
+          <div class="ctrl-row">
+            <label><span>Jumlah Observasi (n)</span><span id="lbl-n">600</span></label>
+            <input type="range" id="sim-n" min="150" max="1200" step="50" value="600" oninput="updateDecisionSim()" />
+          </div>
+          <div class="ctrl-row">
+            <label><span>Jumlah Prediktor (p)</span><span id="lbl-p">22</span></label>
+            <input type="range" id="sim-p" min="5" max="45" value="22" oninput="updateDecisionSim()" />
+          </div>
+          <div class="ctrl-row">
+            <label><span>Rasio Kelas Minoritas (%) [jika Klasifikasi]</span><span id="lbl-min">16%</span></label>
+            <input type="range" id="sim-min" min="5" max="50" value="16" oninput="updateDecisionSim()" />
+          </div>
+          <div class="ctrl-row" style="margin-bottom:0">
+            <label><span>Pasangan Multikolinear |r| &gt; 0,80</span><span id="lbl-corr">3 pasang</span></label>
+            <input type="range" id="sim-corr" min="0" max="20" value="3" oninput="updateDecisionSim()" />
+          </div>
+        </div>
+
+        <div class="decision-output" id="decision-result">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: ALGORITMA METAHEURISTIK (GA, SA & AHGA-SA) -->
+<section class="alt-bg" id="metaheuristik" data-cue="metaheuristik">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Jantung Optimasi Fitur</span>
+      <h2>Cara Kerja GA Murni, SA Murni, dan AHGA-SA (4 Tahap)</h2>
+      <p>Setiap kombinasi fitur direpresentasikan sebagai vektor biner <code>x = (x1, x2, ..., xp) &isin; {0, 1}^p</code> (1 = fitur dipakai, 0 = dibuang).</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:1.5rem">
+      <div class="card top-amber">
+        <h3>GA Murni (Eksplorasi Global)</h3>
+        <ol class="algo-steps">
+          <li>Bangkitkan populasi awal acak berukuran <em>N</em> tanpa duplikat.</li>
+          <li>Pilih dua induk via turnamen (<em>S = 2</em>) dan pertahankan individu terbaik (elitisme).</li>
+          <li>Lakukan <em>1-point crossover</em> berpeluang <code>Cr</code> dan pembalikan bit berpeluang <code>Mr</code>.</li>
+          <li>Berhenti setelah <code>max(3, 24 // N)</code> generasi.</li>
+        </ol>
+      </div>
+      <div class="card top-green">
+        <h3>SA Murni (Eksploitasi Lokal)</h3>
+        <ol class="algo-steps">
+          <li>Mulai dari satu vektor biner acak pada suhu awal tinggi <code>T0 = 95</code>.</li>
+          <li>Buat satu tetangga dengan membalik 1 bit secara acak.</li>
+          <li>Jika tetangga lebih baik, terima. Jika lebih buruk, terima dengan peluang Boltzmann <code>exp(&kappa;&Delta;f / T)</code>.</li>
+          <li>Dinginkan suhu <code>T = &alpha; &middot; T</code> hingga <code>max(18, 4N)</code> iterasi.</li>
+        </ol>
+      </div>
+      <div class="card top-blue">
+        <h3>AHGA-SA (Hibrida 4 Inovasi)</h3>
+        <ol class="algo-steps">
+          <li><strong>Praseleksi + Warm-Start:</strong> Saring derau &amp; masukkan bibit fitur teratas.</li>
+          <li><strong>Turnamen Adaptif:</strong> Tekanan seleksi <code>S_eff</code> membesar saat suhu dingin.</li>
+          <li><strong>Memetic SA:</strong> Setiap anak GA dipoles tetangga 1-bit oleh SA.</li>
+          <li><strong>Kompresi C*:</strong> Tahap 2 mengunci jumlah fitur di sekitar elite terbaik.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:0.8rem">Penjelajah Tahap-demi-Tahap Algoritma AHGA-SA</h3>
+      <div class="stepper-btns">
+        <button class="step-pill active" onclick="showAhgaStage(0, this)">Tahap A · Praseleksi &amp; Warm-Start</button>
+        <button class="step-pill" onclick="showAhgaStage(1, this)">Tahap B · Evolusi GA &amp; S_eff</button>
+        <button class="step-pill" onclick="showAhgaStage(2, this)">Tahap C · Pemolesan SA Lokal</button>
+        <button class="step-pill" onclick="showAhgaStage(3, this)">Tahap D · Kompresi C* &amp; Parsimoni</button>
+      </div>
+      <div id="ahga-stage-detail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: RINCIAN 8 METODE KLASIFIKASI & REGRESI -->
+<section id="metode-ml" data-cue="metode">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Kandidat Model Prediktif</span>
+      <h2>Algoritma Lengkap Seluruh Metode Klasifikasi &amp; Regresi</h2>
+      <p>Dashboard menyediakan 4 metode klasifikasi dan 4 metode regresi yang dapat diadu otomatis pada Tab 3 dan dituning dengan <code>GridSearchCV</code>.</p>
+    </div>
+
+    <div class="algo-filter">
+      <button class="active" onclick="filterAlgos('all', this)">Semua (8 Metode)</button>
+      <button onclick="filterAlgos('klasifikasi', this)">Klasifikasi (4 Metode)</button>
+      <button onclick="filterAlgos('regresi', this)">Regresi (4 Metode)</button>
+      <button onclick="filterAlgos('xai', this)">Interpretabilitas (SHAP)</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- KLASIFIKASI 1 -->
+      <div class="card top-blue algo-card" data-cat="klasifikasi">
+        <h3>1. XGBoost Classifier (Extreme Gradient Boosting)</h3>
+        <p><strong>Prinsip:</strong> Membangun ratusan pohon keputusan secara berurutan untuk mengoreksi kesalahan log-loss tahap sebelumnya dengan penalti regularisasi L1 &amp; L2.</p>
+        <ol class="algo-steps">
+          <li>Inisialisasi probabilitas dasar (log-odds) seluruh kelas.</li>
+          <li>Hitung gradien orde pertama (<em>g</em>) dan kedua (<em>h</em>) dari fungsi objektif <em>log-loss</em>.</li>
+          <li>Cari pemecahan cabang pohon yang memaksimalkan <em>Gain</em> dengan penalti L2 (&lambda;) &amp; kompleksitas daun (&gamma;).</li>
+          <li>Perbarui prediksi dengan bobot menyusut sebesar <code>learning_rate</code> hingga <code>n_estimators</code> pohon terbentuk.</li>
+        </ol>
+        <div class="param-chips">
+          <span class="param-chip">n_estimators</span><span class="param-chip">max_depth</span><span class="param-chip">learning_rate</span><span class="param-chip">subsample</span>
+        </div>
+      </div>
+
+      <!-- KLASIFIKASI 2 -->
+      <div class="card top-blue algo-card" data-cat="klasifikasi">
+        <h3>2. SVC (Support Vector Classification — Kernel RBF)</h3>
+        <p><strong>Prinsip:</strong> Mencari bidang pemisah (<em>hyperplane</em>) dengan jarak batas (margin) terlebar antar-kelas pada ruang pemetaan non-linear berdimensi tinggi.</p>
+        <ol class="algo-steps">
+          <li>Petakan fitur ke ruang dimensi tinggi lewat kernel <code>K(x_i, x_j) = exp(-&gamma;||x_i - x_j||&sup2;)</code>.</li>
+          <li>Selesaikan optimasi kuadratik untuk memaksimalkan margin sekaligus memberi penalti <code>C</code> pada pelanggaran batas.</li>
+          <li>Hanya titik batas kritis (<em>support vectors</em>) yang menentukan bentuk batas keputusan.</li>
+          <li>Kalibrasi probabilitas kelas (<code>probability=True</code>) untuk kurva ROC &amp; grafik probabilitas.</li>
+        </ol>
+        <div class="param-chips">
+          <span class="param-chip">kernel (rbf/poly/linear)</span><span class="param-chip">C</span><span class="param-chip">gamma</span>
+        </div>
+      </div>
+
+      <!-- KLASIFIKASI 3 -->
+      <div class="card top-blue algo-card" data-cat="klasifikasi">
+        <h3>3. Random Forest Classifier</h3>
+        <p><strong>Prinsip:</strong> Menggabungkan banyak pohon keputusan independen yang dilatih pada sampel acak (<em>bootstrap</em>) dan subset fitur acak per pemecahan.</p>
+        <ol class="algo-steps">
+          <li>Buat <em>B</em> himpunan data bootstrap dengan pengembalian dari data latih.</li>
+          <li>Pada setiap simpul pohon, pilih acak subset fitur lalu ambil pemecahan terbaik menurut impuritas Gini.</li>
+          <li>Kumpulkan prediksi seluruh pohon dan tentukan kelas akhir lewat pemungutan suara mayoritas (<em>majority voting</em>).</li>
+        </ol>
+        <div class="param-chips">
+          <span class="param-chip">n_estimators</span><span class="param-chip">max_depth</span><span class="param-chip">min_samples_split</span>
+        </div>
+      </div>
+
+      <!-- KLASIFIKASI 4 -->
+      <div class="card top-blue algo-card" data-cat="klasifikasi">
+        <h3>4. Logistic Regression (L2-Regularized)</h3>
+        <p><strong>Prinsip:</strong> Model klasifikasi probabilistik linier yang memetakan kombinasi bobot fitur ke peluang kelas [0, 1] melalui fungsi sigmoid.</p>
+        <ol class="algo-steps">
+          <li>Hitung skor linier <code>z = w^T x + b</code> dari fitur terpilih terstandardisasi.</li>
+          <li>Ubah ke peluang menggunakan fungsi logistik <code>&sigma;(z) = 1 / (1 + exp(-z))</code>.</li>
+          <li>Optimalkan bobot <code>w</code> dengan meminimalkan <em>cross-entropy loss</em> ditambah penalti L2 berbanding terbalik dengan <code>C</code>.</li>
+        </ol>
+        <div class="param-chips">
+          <span class="param-chip">C (inverse regularization)</span><span class="param-chip">max_iter=1000</span>
+        </div>
+      </div>
+
+      <!-- REGRESI 1 -->
+      <div class="card top-green algo-card" data-cat="regresi">
+        <h3>5. SVR (Support Vector Regression — Kernel RBF)</h3>
+        <p><strong>Prinsip:</strong> Regresi non-linear multivariat yang membentuk "tabung toleransi" selebar <code>&epsilon;</code> dan hanya menghukum error di luar tabung.</p>
+        <ol class="algo-steps">
+          <li>Petakan seluruh fitur terpilih secara simultan menggunakan kernel RBF non-linear.</li>
+          <li>Bangun fungsi <code>f(x) = &Sigma;(&alpha;_i - &alpha;_i*) K(x_i, x) + b</code> yang sehalus mungkin dengan deviasi &le; <code>&epsilon;</code>.</li>
+          <li>Error di luar tabung dikenai penalti slack sebanding parameter <code>C</code>, sehingga tahan terhadap pencilan dan kurva melengkung.</li>
+        </ol>
+        <div class="param-chips">
+          <span class="param-chip">kernel</span><span class="param-chip">C</span><span class="param-chip">gamma</span><span class="param-chip">epsilon (&epsilon;)</span>
+        </div>
+      </div>
+
+      <!-- REGRESI 2 -->
+      <div class="card top-green algo-card" data-cat="regresi">
+        <h3>6. XGBoost Regressor</h3>
+        <p><strong>Prinsip:</strong> Merangkai pohon regresi secara bertahap untuk memprediksi residu kontinu tahap sebelumnya dengan kontrol kedalaman dan penyusutan.</p>
+        <ol class="algo-steps">
+          <li>Mulai dari rata-rata target latih sebagai prediksi awal konstan.</li>
+          <li>Hitung residu kontinu <code>(y_i - y_hat_i)</code> beserta turunan kedua galat kuadrat.</li>
+          <li>Tambahkan pohon regresi baru bernilai daun optimal guna memperkecil galat kuadrat + regularisasi.</li>
+          <li>Ulangi sebanyak <code>n_estimators</code> dengan skala pembaruan <code>learning_rate</code>.</li>
+        </ol>
+        <div class="param-chips">
+          <span class="param-chip">n_estimators</span><span class="param-chip">max_depth</span><span class="param-chip">learning_rate</span><span class="param-chip">subsample</span>
+        </div>
+      </div>
+
+      <!-- REGRESI 3 -->
+      <div class="card top-green algo-card" data-cat="regresi">
+        <h3>7. Random Forest Regressor</h3>
+        <p><strong>Prinsip:</strong> Menekan varians prediksi kontinu dengan merata-ratakan keluaran puluhan hingga ratusan pohon regresi bootstrap yang tidak berkorelasi.</p>
+        <ol class="algo-steps">
+          <li>Latih tiap pohon pada sampel bootstrap acak dan subset prediktor acak per cabang.</li>
+          <li>Pilih titik belah yang paling banyak menurunkan jumlah kuadrat galat (MSE) di kedua cabang anak.</li>
+          <li>Prediksi akhir dihitung dari rata-rata aritmetika seluruh prediksi pohon.</li>
+        </ol>
+        <div class="param-chips">
+          <span class="param-chip">n_estimators</span><span class="param-chip">max_depth</span><span class="param-chip">min_samples_split</span>
+        </div>
+      </div>
+
+      <!-- REGRESI 4 -->
+      <div class="card top-green algo-card" data-cat="regresi">
+        <h3>8. Ridge Regression (L2-Regularized Multiple Regression)</h3>
+        <p><strong>Prinsip:</strong> Regresi berganda dengan penyusutan koefisien kuadratik untuk menstabilkan prediksi saat antar-prediktor masih saling berkorelasi.</p>
+        <ol class="algo-steps">
+          <li>Minimalkan fungsi biaya kuadrat terkecil ditambah penalti L2: <code>||y - X&beta;||&sup2; + &alpha;||&beta;||&sup2;</code>.</li>
+          <li>Solusi analitik <code>&beta; = (X^T X + &alpha;I)^(-1) X^T y</code> menjamin matriks selalu dapat dibalik.</li>
+          <li>Sangat cepat (&lt;1 ms) dan kuat setelah AHGA-SA menyisakan variabel inti aditif/halus.</li>
+        </ol>
+        <div class="param-chips">
+          <span class="param-chip">alpha (&alpha;)</span>
+        </div>
+      </div>
+
+      <!-- XAI -->
+      <div class="card top-violet algo-card" data-cat="xai">
+        <h3>9. SHAP &amp; Permutation Importance (Interpretabilitas Tab 4)</h3>
+        <p><strong>Prinsip:</strong> Mengukur seberapa besar kontribusi adil tiap fitur terpilih dalam menggeser prediksi dari rata-rata dasar.</p>
+        <ol class="algo-steps">
+          <li>Untuk model pohon (XGBoost, RF), sistem memakai <code>shap.TreeExplainer</code> (eksak dalam &lt;0,2 detik).</li>
+          <li>Untuk model linier (Ridge, Logistic), dipakai <code>shap.LinearExplainer</code>.</li>
+          <li>Untuk kernel RBF (SVC/SVR), dipakai <code>KernelExplainer</code> berbobot dengan <code>shap.sample</code> (12 titik latar, 64 sampel permutasi) agar tetap interaktif.</li>
+          <li>Jika SHAP tidak tersedia, otomatis beralih ke <code>permutation_importance</code> berbasis penurunan skor uji.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: HASIL NYATA -->
+<section class="alt-bg" id="hasil" data-cue="hasil">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Pembuktian Empiris</span>
+      <h2>Hasil Nyata Optimasi pada 5 Studi Kasus Lintas Domain</h2>
+      <p>Seluruh angka diukur pada <em>held-out test set</em> (20% data yang tidak pernah tersentuh selama seleksi maupun tuning).</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Studi Kasus</th>
+            <th>Fitur Awal &rarr; AHGA-SA</th>
+            <th>Baseline (Semua Fitur)</th>
+            <th>Lapis-1 (AHGA-SA)</th>
+            <th>Lapis-2 (Tuned / Juara Benchmark)</th>
+            <th>Keunggulan Nyata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Kesehatan / IoMT</strong><br><small>Klasifikasi (4 sintetis #1)</small></td>
+            <td>22 &rarr; <strong>10</strong> (-54,5%)</td>
+            <td>F1 86,29% (141,4 ms)</td>
+            <td>F1 84,95% · AUC 94,85%</td>
+            <td class="win">RF Benchmark: F1 87,70% (Acc 94,17%)</td>
+            <td>Melampaui baseline dengan kurang dari separuh fitur</td>
+          </tr>
+          <tr>
+            <td><strong>2. Risiko Kredit</strong><br><small>Klasifikasi (sintetis #2)</small></td>
+            <td>20 &rarr; <strong>8</strong> (-60,0%)</td>
+            <td>F1 76,04% (Acc 83,12%)</td>
+            <td>F1 80,29% (Acc 86,25%)</td>
+            <td class="win">SVC RBF: F1 86,94% (Acc 90,62%, 37,6 ms)</td>
+            <td>Lonjakan +10,90 poin F1 &amp; 3,0&times; lebih cepat</td>
+          </tr>
+          <tr>
+            <td><strong>3. Manufaktur Kimia</strong><br><small>Regresi Non-Linear (sintetis #3)</small></td>
+            <td>24 &rarr; <strong>11</strong> (-54,2%)</td>
+            <td>RMSE 2,4155 (R&sup2; 0,9154)</td>
+            <td>RMSE 2,2784 (R&sup2; 0,9248)</td>
+            <td class="win">SVR Tuned: RMSE 0,8762 (R&sup2; 0,9889)</td>
+            <td>Error RMSE turun 63,7% (AIC 224,4 &rarr; -4,44)</td>
+          </tr>
+          <tr>
+            <td><strong>4. Energi Bangunan</strong><br><small>Regresi Non-Linear (sintetis #4)</small></td>
+            <td>18 &rarr; <strong>7</strong> (-61,1%)</td>
+            <td>RMSE 13,1676 (R&sup2; 0,9375)</td>
+            <td>RMSE 12,4310 (R&sup2; 0,9443)</td>
+            <td class="win">XGB Tuned: 11,1570 | Ridge: 5,8718 (R&sup2; 0,9876)</td>
+            <td>Reduksi 61,1% fitur dengan R&sup2; meningkat tajam</td>
+          </tr>
+          <tr>
+            <td><strong>5. Diagnostik Medis Wisconsin</strong><br><small>Klasifikasi (Data Klinis Nyata)</small></td>
+            <td>30 &rarr; <strong>15</strong> (-50,0%)</td>
+            <td>F1 97,16% (94,7 ms)</td>
+            <td>F1 94,29% · AUC 99,47%</td>
+            <td class="win">SVC RBF: F1 97,19% (Acc 97,37%, 12,3 ms)</td>
+            <td>Akurasi setara/unggul &amp; 7,7&times; lebih cepat</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <strong>AHGA-SA Studio</strong> &mdash; Sistem Optimasi Dua Lapis Berbasis Seleksi Fitur Metaheuristik Hibrida &amp; Pemodelan Prediktif Non-Linear<br>
+    <small>Tip Presenter: Tekan ikon mikrofon di pojok kanan bawah (atau tekan tombol <code>M</code> / <code>Esc</code>) untuk membuka &amp; menyembunyikan naskah narasi pribadi.</small>
+  </div>
+</footer>
+
+<!-- =========================================================
+     PRIVATE STEALTH PRESENTER TELEPROMPTER (BOTTOM-RIGHT MIC)
+     ========================================================= -->
+<button id="micFab" class="mic-fab" title="Presenter Cue (M)" aria-label="Toggle presenter narration">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+    <line x1="12" y1="19" x2="12" y2="23"/>
+    <line x1="8" y1="23" x2="16" y2="23"/>
+  </svg>
+</button>
+
+<aside id="prompterDrawer" class="prompter-drawer" aria-hidden="true">
+  <div class="prompter-head">
+    <span class="prompter-title">&#127908; Catatan Narasi Pribadi</span>
+    <div class="prompter-controls">
+      <button id="pBtnAwam" class="p-mini-btn active" onclick="setPrompterTone('awam')">Awam</button>
+      <button id="pBtnSci" class="p-mini-btn" onclick="setPrompterTone('sci')">Scientist</button>
+      <button class="p-mini-btn" onclick="togglePrompter(false)" title="Tutup (Esc)">&times;</button>
+    </div>
+  </div>
+  <div class="prompter-body">
+    <div id="pSecName" class="prompter-sec-name">Pembukaan</div>
+    <p id="pScriptText" class="prompter-script"></p>
+    <div id="pQaBox" class="prompter-qa"></div>
+  </div>
+  <div class="prompter-foot">
+    <div>
+      <button class="p-mini-btn" onclick="stepCue(-1)">&larr; Prev</button>
+      <button class="p-mini-btn" onclick="stepCue(1)">Next &rarr;</button>
+    </div>
+    <span>Shortcut: <code>M</code> toggle · <code>Esc</code> sembunyikan</span>
+  </div>
+</aside>
+
+<script>
+  // 1. Audience toggle (Awam / Scientist / Lengkap)
+  function setAudienceMode(mode, btn) {
+    document.body.classList.remove('view-both', 'view-awam', 'view-sci');
+    document.body.classList.add('view-' + mode);
+    document.querySelectorAll('.audience-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (mode === 'awam' || mode === 'sci') {
+      setPrompterTone(mode);
+    }
+  }
+
+  // 2. Dashboard Tab Tour
+  function openDashTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    const mapCue = { t1: 'tour_t1', t2: 'tour_t2', t3: 'tour_t3', t4: 'tour_t4' };
+    if (mapCue[id]) setCueById(mapCue[id]);
+  }
+
+  // 3. Decision Rule Simulator (matches ahga_engine.py analyze_and_recommend)
+  function updateDecisionSim() {
+    const dtype = document.getElementById('sim-dtype').value;
+    const uniq = parseInt(document.getElementById('sim-uniq').value, 10);
+    const n = parseInt(document.getElementById('sim-n').value, 10);
+    const p = parseInt(document.getElementById('sim-p').value, 10);
+    const minRatio = parseInt(document.getElementById('sim-min').value, 10);
+    const corrPairs = parseInt(document.getElementById('sim-corr').value, 10);
+
+    document.getElementById('lbl-uniq').textContent = uniq;
+    document.getElementById('lbl-n').textContent = n;
+    document.getElementById('lbl-p').textContent = p;
+    document.getElementById('lbl-min').textContent = minRatio + '%';
+    document.getElementById('lbl-corr').textContent = corrPairs + ' pasang';
+
+    const isClass = (dtype === 'cat') || (dtype === 'int' && uniq <= 15);
+    let task = '', recModel = '', altModel = '', recFitness = '', rule1 = '', rule2 = '';
+
+    if (isClass) {
+      task = 'Klasifikasi';
+      rule1 = dtype === 'cat'
+        ? 'Target bertipe kategori/teks/boolean &rarr; otomatis ditetapkan sebagai <b>Klasifikasi</b>.'
+        : `Target integer dengan nilai unik ${uniq} &le; 15 &rarr; ditetapkan sebagai <b>Klasifikasi</b>.`;
+      const imbalanced = minRatio < 25;
+      recFitness = imbalanced ? 'F1-Macro' : 'Accuracy';
+      if (n < 500 && p <= 22) {
+        recModel = 'SVC (Kernel RBF)';
+        altModel = 'XGBoost Classifier';
+        rule2 = `Sampel ringkas (n=${n} &lt; 500, p=${p} &le; 22) &rarr; disarankan <b>SVC (Kernel RBF)</b>.`;
+      } else {
+        recModel = 'XGBoost Classifier';
+        altModel = 'SVC (Kernel RBF)';
+        rule2 = `n=${n}, p=${p}, multikolinearitas=${corrPairs} pasang &rarr; disarankan <b>XGBoost Classifier</b>.`;
+      }
+      rule2 += imbalanced
+        ? ` Kelas minoritas ${minRatio}% (&lt;25%) &rarr; fitness dialihkan ke <b>F1-Macro</b>.`
+        : ` Kelas relatif seimbang (${minRatio}% &ge; 25%) &rarr; fitness <b>Accuracy</b>.`;
+    } else {
+      task = 'Regresi';
+      rule1 = dtype === 'float'
+        ? 'Target bertipe desimal kontinu &rarr; otomatis ditetapkan sebagai <b>Regresi</b>.'
+        : `Target integer dengan ${uniq} nilai unik (&gt;15) &rarr; diperlakukan sebagai <b>Regresi</b>.`;
+      recFitness = 'Neg-RMSE';
+      if (n < 550 || corrPairs >= 3) {
+        recModel = 'SVR (Kernel RBF)';
+        altModel = 'XGBoost Regressor';
+        rule2 = `n=${n} (&lt;550) atau multikolinearitas ${corrPairs} (&ge;3) &rarr; disarankan <b>SVR (Kernel RBF)</b> dengan fitness <b>Neg-RMSE</b>.`;
+      } else {
+        recModel = 'XGBoost Regressor';
+        altModel = 'SVR (Kernel RBF)';
+        rule2 = `Sampel besar (n=${n} &ge; 550) &amp; kolinearitas terkendali &rarr; disarankan <b>XGBoost Regressor</b> dengan fitness <b>Neg-RMSE</b>.`;
+      }
+    }
+
+    const preOn = p > 12 ? `Aktif (${p <= 40 ? 15 : 10} estimator)` : 'Nonaktif (p &le; 12)';
+    document.getElementById('decision-result').innerHTML = `
+      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:#1d4ed8;letter-spacing:0.04em">Keputusan Mesin Diagnosis</div>
+      <div style="font-size:1.45rem;font-weight:800;color:#0f172a;margin:0.25rem 0 0.65rem">${task} &rarr; ${recModel}</div>
+      <div class="pill-list">
+        <span class="pill blue">Alternatif: ${altModel}</span>
+        <span class="pill green">Fitness: ${recFitness}</span>
+        <span class="pill">Praseleksi: ${preOn}</span>
+      </div>
+      <div class="rule-step"><strong>Aturan 1 (Deteksi Tugas):</strong> ${rule1}</div>
+      <div class="rule-step green"><strong>Aturan 2 (Model &amp; Metrik):</strong> ${rule2}</div>
+    `;
+  }
+
+  // 4. AHGA-SA 4-Stage Stepper
+  const ahgaStages = [
+    {
+      title: 'Tahap A: Praseleksi Hibrida & Warm-Start Seeding',
+      awam: 'Sebelum lomba dimulai, sistem menyingkirkan variabel yang jelas-jelas tidak nyambung dengan target, lalu menyiapkan 3 tim awal berisi fitur-fitur unggulan agar pencarian tidak mulai dari nol secara buta.',
+      sci: 'Menghitung skor gabungan 0.45*I_XGB + 0.35*I_MI + 0.20*|r| pada partisi latih. Jika p > 10, membuang fitur derau hingga tersisa 60%–80% kandidat. Populasi awal P diisi kombinasi warm-start (top 35%, 55%, 75%) plus vektor acak unik.',
+      formula: 'score_j = 0.45 * norm(XGB_imp_j) + 0.35 * norm(MI_j) + 0.20 * norm(|r_j|)'
+    },
+    {
+      title: 'Tahap B: Eksplorasi GA, Elitisme & Turnamen Adaptif',
+      awam: 'Kandidat-kandidat subset saling bertukar fitur (crossover) dan bermutasi. Di awal seleksi masih santai agar banyak variasi dicoba; makin lama makin ketat memilih yang terbaik, sambil selalu menjaga juara sementara (elitisme).',
+      sci: 'Solusi terbaik x_best disalin langsung ke generasi berikutnya (elitisme). Ukuran turnamen S_eff meningkat dinamis seiring penurunan suhu T dari S=2 menuju N untuk menggeser keseimbangan eksplorasi menuju eksploitasi.',
+      formula: 'S_eff = max(2, min(N, round(S + (1 - T / T0) * (N - S))))'
+    },
+    {
+      title: 'Tahap C: Memetic Simulated Annealing Local Search',
+      awam: 'Setiap anak hasil persilangan GA langsung dipoles satu langkah oleh pendaki gunung (SA): coba nyalakan atau matikan 1 fitur saja. Kalau membaik diambil; kalau sedikit turun, tetap kadang dicoba selama suhu masih hangat.',
+      sci: 'Setiap keturunan c diuji terhadap tetangga 1-bit-flip c\'. Penerimaan mengikuti kriteria Boltzmann-Metropolis menggunakan faktor skala kappa=100 pada skor objektif ternormalisasi, diikuti pendinginan T <- alpha * T.',
+      formula: 'P(terima) = min(1, exp((kappa * (F_opt(c\') - F_opt(c))) / max(T, 1e-5)))'
+    },
+    {
+      title: 'Tahap D: Kompresi Kardinalitas Adaptif (C*) & Parsimoni',
+      awam: 'Pada paruh kedua pencarian, sistem mengunci jumlah fitur di sekitar ukuran tim juara dari tahap pertama. Jika ada dua kombinasi yang akurasinya seri, sistem otomatis memilih yang jumlah fiturnya paling sedikit.',
+      sci: 'Membentuk himpunan kardinalitas C* dari N/2 individu elite Tahap 1 serta {||x_best||_1 +/- 1}. Operator enforce_count menjaga ukuran subset tetap di C*, dipandu fungsi objektif berpenalti parsimoni skala-invarian dan toleransi tie-break 1e-7.',
+      formula: 'F_opt(x) = -RMSE(x)/RMSE_base - lambda*(k/p)  [Regresi]  |  M(x) - lambda*(k/p)  [Klasifikasi]'
+    }
+  ];
+  function showAhgaStage(idx, btn) {
+    document.querySelectorAll('.step-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const s = ahgaStages[idx];
+    document.getElementById('ahga-stage-detail').innerHTML = `
+      <h4 style="margin:0 0 0.5rem;color:#0f172a">${s.title}</h4>
+      <div class="formula">${s.formula}</div>
+      <div class="mode-box mode-awam only-awam"><span class="mode-label">Penjelasan Awam</span>${s.awam}</div>
+      <div class="mode-box mode-sci only-sci" style="margin-top:0.6rem"><span class="mode-label">Penjelasan Teknis / Scientist</span>${s.sci}</div>
+    `;
+  }
+
+  // 5. Algorithm Filter
+  function filterAlgos(cat, btn) {
+    document.querySelectorAll('.algo-filter button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.algo-card').forEach(c => {
+      if (cat === 'all' || c.dataset.cat === cat) c.classList.remove('hidden');
+      else c.classList.add('hidden');
+    });
+  }
+
+  // 6. Private Stealth Presenter Teleprompter Scripts
+  const cueScripts = [
+    {
+      id: 'intro',
+      title: '1. Pembukaan & Gambaran Besar',
+      awam: 'Halo semuanya, hari ini saya perkenalkan AHGA-SA Studio. Bayangkan kita punya puluhan kolom data, tapi separuhnya cuma pengganggu. Dashboard ini tugasnya menyaring kolom paling penting saja, mengadu 4 model prediksi terbaik, lalu langsung memberi simulasi tebakannya secara transparan.',
+      sci: 'Selamat pagi/siang. AHGA-SA Studio adalah platform optimasi dua lapis berbasis Python dan Streamlit. Lapis pertama mereduksi dimensi dengan Adaptive Hybrid GA-SA di atas protokol 3-Fold CV bebas kebocoran data; lapis kedua melakukan auto-benchmark empat evaluator serta tuning GridSearchCV hingga interpretabilitas SHAP.',
+      qa: 'Q&A Cepat: Dataset bawaan terdiri dari 4 studi kasus sintetis lintas bidang + 1 dataset klinis nyata Wisconsin Breast Cancer (n=569, p=30), plus fitur unggah CSV sendiri.'
+    },
+    {
+      id: 'keunggulan',
+      title: '2. Keunggulan Utama Dashboard',
+      awam: 'Keunggulan utama sistem ini ada tiga: pertama, data ujian benar-benar dikunci di brankas jadi nilainya jujur; kedua, bukan cuma membuang kolom, sistem terbukti memperbaiki akurasi dan memotong error hingga 63,7%; ketiga, model akhirnya bisa langsung diunduh dan dipakai untuk data baru.',
+      sci: 'Ada tiga kontribusi teknis utama dibanding skrip standar: (1) isolasi penuh OrdinalEncoder, imputer, dan StandardScaler di dalam split latih; (2) warm-start seeding plus penalti parsimoni skala-invarian yang mengatasi kegagalan konvergensi regresi non-linear; (3) auto-benchmark yang mengungkap potensi algoritma lain seperti SVC RBF atau Ridge pasca-reduksi.',
+      qa: 'Q&A Cepat: Cache bitmask menghemat ~25% evaluasi fitness (34-36 cache hit dari 138 panggilan per run).'
+    },
+    {
+      id: 'tour_t1',
+      title: '3A. Tur Tab 1 — Eksplorasi & Diagnosis',
+      awam: 'Di Tab 1, pengguna cukup pilih data atau unggah CSV. Kolom nomor ID otomatis dideteksi agar model tidak menyontek. Di bawahnya langsung muncul grafik sebaran dan kotak rekomendasi: tugasnya klasifikasi atau regresi, serta model apa yang cocok.',
+      sci: 'Tab 1 menjalankan EDA terfragmentasi (@st.fragment) dan fungsi analyze_and_recommend(). Sistem mendeteksi class imbalance (<25%), menghitung pasangan multikolinearitas |r|>0,80, dan menetapkan tugas serta metrik fitness awal tanpa memicu rerun berulang pada slider visualisasi.',
+      qa: 'Q&A Cepat: Jika kelas minoritas < 25% (seperti IoMT 16,8%), sistem mengalihkan metrik dari Accuracy ke F1-Macro untuk menghindari Accuracy Paradox.'
+    },
+    {
+      id: 'tour_t2',
+      title: '3B. Tur Tab 2 — Seleksi Fitur AHGA-SA',
+      awam: 'Masuk ke Tab 2, kita adu tiga metode seleksi: GA murni, SA murni, dan gabungan kita AHGA-SA. Begitu tombol biru ditekan, grafik garis langsung menunjukkan bagaimana AHGA-SA memangkas lebih dari separuh fitur sambil menjaga bahkan menaikkan skor prediksi.',
+      sci: 'Tab 2 mengeksekusi Baseline, GA, SA, dan AHGA-SA pada pemisahan identik dengan opsi 3-Fold CV atau Holdout 16% dan bobot parsimoni lambda. Visualisasi menampilkan kurva konvergensi, dinamika kardinalitas Tahap 2, serta peta biner fitur yang dipilih tiap algoritma.',
+      qa: 'Q&A Cepat: Mengapa default memakai 3-Fold CV? Uji sensitivitas membuktikan Holdout 16% rentan overfitting di split kecil (RMSE Kimia 2,3452 vs 2,2784).'
+    },
+    {
+      id: 'tour_t3',
+      title: '3C. Tur Tab 3 — Auto-Benchmark & Tuning',
+      awam: 'Di Tab 3, setelah fitur terbaik terpilih, kita tidak langsung puas. Ada tombol Auto-Benchmark untuk mengadu 4 model sekaligus, plus GridSearchCV untuk menyetel parameter terbaiknya. Tabel ablasi di tengah langsung membuktikan kenaikan performa dari kondisi awal.',
+      sci: 'Tab 3 menghadirkan optimasi Lapis-2 dan tabel ablasi 3 tingkat (Baseline -> Lapis-1 -> Lapis-2). Diagnostik visual menyesuaikan tugas: grafik garis aktual vs prediksi ber-RangeSlider & kurva respons non-linear untuk regresi, serta Confusion Matrix dan ROC untuk klasifikasi.',
+      qa: 'Q&A Cepat: Di Risiko Kredit, setelah AHGA-SA menyisakan 8 fitur, Auto-Benchmark menemukan SVC RBF melesat ke F1 86,94% (+10,90 poin vs Baseline).'
+    },
+    {
+      id: 'tour_t4',
+      title: '3D. Tur Tab 4 — SHAP, Simulasi & Ekspor',
+      awam: 'Terakhir di Tab 4, pengguna bisa langsung mengetes skenario "what-if" dengan mengubah angka atau kategori, mengunggah CSV baru untuk prediksi massal, mengunduh file modelnya, dan melihat grafik faktor mana yang paling dominan memengaruhi hasil.',
+      sci: 'Tab 4 membungkus simulator dan batch inference di dalam @st.fragment agar tidak memicu ulang kalkulasi SHAP. Atribusi memakai TreeExplainer/LinearExplainer/KernelExplainer ternormalisasi, dan pipeline lengkap diekspor sebagai bundel joblib.',
+      qa: 'Q&A Cepat: Nilai input simulasi otomatis mencakup validasi kategori asli lewat OrdinalEncoder yang tersimpan.'
+    },
+    {
+      id: 'penentuan',
+      title: '4. Algoritma Penentuan Klasifikasi vs Regresi',
+      awam: 'Bagaimana dashboard tahu ini klasifikasi atau regresi? Sederhana: kalau targetnya berupa label teks atau angka bulat kategori kurang dari atau sama dengan 15 jenis, berarti klasifikasi. Kalau angka pecahan atau variasinya banyak, berarti regresi.',
+      sci: 'Aturan deterministik di analyze_and_recommend(): Klasifikasi jika target bertipe object/category/bool atau integer dengan n_unique <= 15; selain itu Regresi. Selanjutnya n, p, rasio minoritas, dan pasangan |r|>0,80 menentukan pemilihan antara SVC/SVR RBF dan XGBoost.',
+      qa: 'Q&A Cepat: Pengguna tetap bisa mengganti (override) pilihan tugas atau model secara manual di Tab 2.'
+    },
+    {
+      id: 'metaheuristik',
+      title: '5. Detail 4 Tahap AHGA-SA',
+      awam: 'Inti AHGA-SA ada di empat langkah: Tahap A buang fitur sampah dan ambil bibit unggulan; Tahap B kawin silang GA makin lama makin selektif; Tahap C poles tetangga satu bit dengan SA agar tak terjebak di bukit kecil; Tahap D kunci jumlah fitur di ukuran terbaik.',
+      sci: 'Empat inovasi AHGA-SA: Tahap A menggabungkan XGBoost (0,45), MI (0,35), dan |r| (0,20) plus warm-start; Tahap B memakai S_eff adaptif terhadap T dan elitisme; Tahap C menyisipkan pemolesan SA Metropolis; Tahap D membatasi kardinalitas C* dan menerapkan tie-break 1e-7.',
+      qa: 'Q&A Cepat: Tanpa warm-start dan 3-Fold CV, populasi kecil N=4-6 sempat melewatkan suku non-linear sinus/kuadratik pada regresi.'
+    },
+    {
+      id: 'metode',
+      title: '6. Penjelasan 8 Metode Klasifikasi & Regresi',
+      awam: 'Di balik layar kita memakai 4 keluarga model: XGBoost yang belajar berantai memperbaiki kesalahan sebelumnya, Random Forest yang memakai voting banyak pohon, SVM/SVR yang menggambar batas melengkung paling aman, dan Regresi Logistik/Ridge sebagai pembanding garis lurus yang stabil.',
+      sci: 'Keempat keluarga mencakup ensemble boosting berregularisasi L1/L2 (XGBoost), ensemble bagging varians rendah (Random Forest), kernel RBF non-linear ber-margin maksimum / epsilon-tube (SVC/SVR), dan model linier terregularisasi L2 (Logistic/Ridge) dengan tuning GridSearchCV 5-Fold.',
+      qa: 'Q&A Cepat: Mengapa pakai SVR RBF untuk regresi non-linear? Karena kernel RBF mampu memetakan interaksi melengkung multivariat sekaligus tahan multikolinearitas.'
+    },
+    {
+      id: 'hasil',
+      title: '7. Pembuktian Hasil Nyata & Penutup',
+      awam: 'Kesimpulannya terbukti di angka nyata: di kasus manufaktur kimia error turun 63,7%; di energi bangunan fitur menyusut 61% dengan akurasi R-kuadrat 0,9551; dan di data kanker payudara nyata, prediksi tetap 97,37% akurat tapi 7,7 kali lebih cepat.',
+      sci: 'Ringkasnya, AHGA-SA Studio berhasil memotong dimensi 50%–61% di seluruh 5 dataset sambil mencetak peningkatan nyata pada Lapis-1 dan Lapis-2: RMSE Kimia 2,4155 -> 0,8762 (R2=0,9889), F1 Kredit 76,04% -> 86,94% (SVC RBF), serta F1 Medis 97,19% dalam 12,3 ms.',
+      qa: 'Penutup: Siap langsung beralih ke demo langsung aplikasi Streamlit di localhost:8501 apabila diminta.'
+    }
+  ];
+
+  let curCueIdx = 0;
+  let prompterTone = 'awam';
+  let prompterOpen = false;
+
+  function renderPrompter() {
+    const item = cueScripts[curCueIdx];
+    document.getElementById('pSecName').textContent = item.title;
+    document.getElementById('pScriptText').textContent = prompterTone === 'awam' ? item.awam : item.sci;
+    document.getElementById('pQaBox').textContent = item.qa;
+  }
+
+  function setPrompterTone(tone) {
+    prompterTone = tone;
+    document.getElementById('pBtnAwam').classList.toggle('active', tone === 'awam');
+    document.getElementById('pBtnSci').classList.toggle('active', tone === 'sci');
+    renderPrompter();
+  }
+
+  function togglePrompter(forceState) {
+    prompterOpen = typeof forceState === 'boolean' ? forceState : !prompterOpen;
+    const drawer = document.getElementById('prompterDrawer');
+    const fab = document.getElementById('micFab');
+    drawer.classList.toggle('open', prompterOpen);
+    drawer.setAttribute('aria-hidden', (!prompterOpen).toString());
+    fab.classList.toggle('active', prompterOpen);
+    if (prompterOpen) renderPrompter();
+  }
+
+  function setCueById(id) {
+    const idx = cueScripts.findIndex(c => c.id === id);
+    if (idx >= 0) {
+      curCueIdx = idx;
+      if (prompterOpen) renderPrompter();
+    }
+  }
+
+  function stepCue(delta) {
+    curCueIdx = (curCueIdx + delta + cueScripts.length) % cueScripts.length;
+    renderPrompter();
+  }
+
+  document.getElementById('micFab').addEventListener('click', () => togglePrompter());
+
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'm' || e.key === 'M') togglePrompter();
+    if (e.key === 'Escape' && prompterOpen) togglePrompter(false);
+  });
+
+  // Auto-sync prompter with visible section while scrolling
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const cueId = entry.target.dataset.cue;
+        if (cueId) setCueById(cueId);
+        const secId = entry.target.id;
+        document.querySelectorAll('.nav-links a').forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + secId);
+        });
+      }
+    });
+  }, { threshold: 0.35 });
+
+  document.querySelectorAll('section[data-cue]').forEach(sec => observer.observe(sec));
+
+  // Initialize interactive widgets on load
+  updateDecisionSim();
+  showAhgaStage(0, document.querySelector('.step-pill'));
+  renderPrompter();
+</script>
+</body>
+</html>
